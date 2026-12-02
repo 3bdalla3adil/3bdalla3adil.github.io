@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A technical case study of rebuilding Salawat, an offline-first Islamic companion, with Flutter for Android and iOS, reliable Athan notifications, Quran reading and emulator-based CI.">
+  <meta property="og:title" content="Rebuilding Salawat for Android and iOS — Abdulla Bashir">
+  <meta property="og:description" content="Flutter, offline-first architecture, native mobile behavior and the debugging behind reliable Android emulator CI.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/salawat-flutter-android-ios-engineering.html">
+  <title>Rebuilding Salawat for Android and iOS | Abdulla Bashir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--accent2:#8b7cff;--max:900px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.10),transparent 28%),var(--bg);color:var(--text);font:16px/1.8 Inter,system-ui,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    nav{border-bottom:1px solid var(--line);background:rgba(7,17,31,.82);backdrop-filter:blur(18px)}nav .inner{height:68px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:20px;font-size:.88rem;color:var(--muted)}
+    header.hero{padding:78px 0 48px}.eyebrow{font:600 .76rem "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2.35rem,6vw,4.5rem);line-height:1.06;letter-spacing:-.065em;margin:18px 0}.lead{font-size:1.18rem;color:#c0d0e2;max-width:780px}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;color:var(--muted);font-size:.86rem}.tag{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.025)}
+    .hero-card{margin-top:35px;padding:28px;border:1px solid rgba(100,216,255,.2);border-radius:24px;background:linear-gradient(135deg,rgba(19,44,69,.9),rgba(11,23,40,.9))}
+    .hero-card strong{display:block;font-size:1.1rem;margin-bottom:8px}.hero-card p{margin:0;color:var(--muted)}
+    main{padding:12px 0 80px}.content{max-width:760px;margin:auto}h2{font-size:1.8rem;letter-spacing:-.04em;margin:52px 0 14px;line-height:1.2}h3{font-size:1.16rem;margin:26px 0 8px}p{color:#c1cfe0;margin:0 0 17px}
+    ul,ol{color:#c1cfe0;padding-left:24px}li{margin:8px 0}.callout{padding:20px 22px;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:rgba(100,216,255,.06);margin:25px 0}.callout p{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:16px;padding:18px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:.9rem;color:var(--muted)}
+    code{font: .88em "JetBrains Mono",monospace;color:#bceeff;background:rgba(100,216,255,.08);padding:2px 6px;border-radius:6px}pre{overflow:auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:#050c16;color:#cde6f5;font: .84rem/1.7 "JetBrains Mono",monospace}
+    .status{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.025)}.status strong{color:#fff}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-flex;padding:11px 16px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.08);font-weight:700}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
+    @media(max-width:620px){header.hero{padding:55px 0 35px}.grid{grid-template-columns:1fr}.navlinks{gap:12px}.hero-card{padding:21px}h2{font-size:1.55rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="https://github.com/3bdalla3adil/AndroidPrayerTimesApp">Source code</a></div></div></nav>
+<header class="hero wrap">
+  <div class="eyebrow">Mobile engineering · Flutter · Android &amp; iOS</div>
+  <h1>Rebuilding Salawat for Android and iOS: Offline-First Design, Athan Reliability, and Emulator CI</h1>
+  <p class="lead">A practical engineering story about evolving an Android prayer-times application into a cross-platform Flutter companion—while keeping the essentials available offline and making background reminders dependable.</p>
+  <div class="meta"><span>By Abdulla Bashir</span><span>December 2, 2026</span><span class="tag">Case study</span><span class="tag">Flutter / Dart</span><span class="tag">Android 13</span></div>
+  <div class="hero-card"><strong>The engineering goal</strong><p>Build a useful daily Islamic companion that does not depend on a live API for its core experiences, feels native on each platform, and can be checked by repeatable automated builds and launch tests.</p></div>
+</header>
+<main><article class="content">
+  <h2>From an Android app to a cross-platform Flutter project</h2>
+  <p>The project began as <strong>AndroidPrayerTimesApp</strong>. The current development effort re-engineers the application in Flutter under the Salawat / Salawat Quran identity, targeting Android and iOS from a shared Dart codebase. The goal is not simply to make the same screen appear on two platforms: platform conventions, background behavior, permissions, audio and release packaging all need deliberate attention.</p>
+  <p>The UI is being adapted to use <strong>Material-style controls on Android</strong> and a <strong>Cupertino-first experience on iOS</strong>. Shared domain logic stays in Flutter, while platform-specific behavior is handled through the relevant Flutter plugins and native project configuration.</p>
+
+  <h2>What the application brings together</h2>
+  <div class="grid">
+    <div class="tile"><b>Prayer times</b><span>On-device calculations using Adhan Dart, location coordinates and configurable calculation settings.</span></div>
+    <div class="tile"><b>Quran reader</b><span>Bundled Quran data and local Mushaf page assets for reading without a network connection.</span></div>
+    <div class="tile"><b>Athan reminders</b><span>Local scheduled notifications, selectable Athan audio and restoration of reminder schedules.</span></div>
+    <div class="tile"><b>Qibla compass</b><span>Location-aware Qibla direction with device compass support.</span></div>
+    <div class="tile"><b>Daily worship tools</b><span>Adhkar, tasbih, fasting and Hijri calendar screens, plus daily wird and reading progress.</span></div>
+    <div class="tile"><b>Personal reading state</b><span>Bookmarks and locally stored preferences to help readers resume where they left off.</span></div>
+  </div>
+  <p>The Flutter application uses local storage for preferences and reading state. Prayer calculations and the bundled Quran reading experience are designed to work without a runtime prayer API. Optional location access improves convenience, but the core reading experience remains available offline.</p>
+
+  <h2>Making scheduled Athan reminders dependable</h2>
+  <p>Notifications are one of the most important parts of a prayer application—and one of the easiest features to get wrong. A reminder that works only while the app is open is not enough. The implementation work covers notification permissions, timezone-aware scheduling, local audio assets, and the lifecycle events that can invalidate scheduled alarms.</p>
+  <ul>
+    <li>Schedule prayer reminders locally rather than requiring a remote push service for the core alert.</li>
+    <li>Bundle the Athan audio files with the application, including the Fajr Makkah recording, and verify that the release package actually contains them.</li>
+    <li>Handle timezone configuration and rescheduling so reminders remain aligned with local prayer times.</li>
+    <li>Check Android and iOS separately because their notification permissions, sound packaging and background execution rules differ.</li>
+  </ul>
+  <p>The CI workflow explicitly checks that <code>azan_fajr_makkah.mp3</code> is present in the Android APK and that the prepared iOS notification sound files are copied into the iOS application bundle. This catches packaging mistakes before a build is treated as ready.</p>
+
+  <h2>One codebase, two platform experiences</h2>
+  <p>Flutter makes it possible to share application logic, but a good cross-platform app should not force identical interaction patterns everywhere. The project uses adaptive controls and page scaffolding to respect platform expectations: Material behavior on Android and Cupertino presentation on iOS.</p>
+  <p>Arabic is a first-class part of the product. The app includes Arabic right-to-left layouts and English localization, with the Quran font and page assets bundled locally. That requires checking more than translated labels: navigation order, alignment, text direction and reading typography all affect the experience.</p>
+  <div class="callout"><p><strong>Key design decision:</strong> share the business logic and data, adapt the presentation and native integrations. Cross-platform should mean consistent capability—not identical UI at the expense of platform usability.</p></div>
+
+  <h2>Testing the app beyond “it builds”</h2>
+  <p>A successful Flutter build proves that the project compiles. It does not prove that the application installs, opens, stays alive, or that the expected audio files made it into the release artifact. The CI workflow therefore separates static checks, unit/widget tests, platform builds and an Android emulator smoke test.</p>
+  <div class="grid">
+    <div class="tile"><b>Flutter quality checks</b><span><code>flutter analyze</code> and <code>flutter test</code> run on the Flutter application.</span></div>
+    <div class="tile"><b>Android release build</b><span>Build a release APK, inspect the archive and verify the Fajr Makkah sound asset.</span></div>
+    <div class="tile"><b>Android 13 emulator</b><span>Install the release APK, launch the package, check the resumed activity and process, then scan logcat for fatal crashes and ANRs.</span></div>
+    <div class="tile"><b>iOS build</b><span>Generate the iOS project and build an unsigned IPA artifact on macOS CI; signing remains a separate release requirement.</span></div>
+  </div>
+  <p>The workflow also prepares the iOS notification sounds and configures the iOS WidgetKit and Apple Watch companion targets. Those platform artifacts need their own build and packaging checks; an Android success cannot stand in for an iOS verification.</p>
+
+  <h2>Debugging the Android emulator setup</h2>
+  <p>The emulator smoke test exposed two infrastructure problems that were unrelated to Flutter application code.</p>
+  <h3>1. No hardware acceleration on the hosted runner</h3>
+  <p>The first emulator attempt stopped because the GitHub-hosted Linux runner did not provide the hardware acceleration expected by the emulator. The workflow was adjusted to permit software CPU emulation through <code>ANDROID_I_WANT_MY_TCG=yes</code> and to allow a longer boot timeout. This makes the test slower, but lets the Android 13 API 33 emulator start in an environment without KVM acceleration.</p>
+  <h3>2. The emulator action split a multi-line shell script</h3>
+  <p>After the emulator booted, the smoke test failed with:</p>
+  <pre>/usr/bin/sh: 1: Syntax error: end of file unexpected (expecting "fi")</pre>
+  <p>The cause was the way the emulator action executed its script input: compound shell logic was being split across shell invocations, so an <code>if</code> block did not arrive with its matching <code>fi</code>. Moving the complete smoke test into a checked-in Bash script ensures variables and control-flow blocks run in one shell process.</p>
+  <p>The workflow now calls the standalone script as one command:</p>
+  <pre>script: bash "$GITHUB_WORKSPACE/.github/scripts/android-emulator-smoke.sh"</pre>
+  <p>The script anchors the APK path to <code>GITHUB_WORKSPACE</code>, checks that the file exists, waits for Android to finish booting, installs the release APK, launches the application and checks that its process and foreground activity remain alive. It then scans logcat for fatal exceptions, native fatal signals and ANRs.</p>
+  <div class="callout"><p><strong>Lesson learned:</strong> a green build is not a launch test. Keep emulator smoke-test logic in a real script file, execute it in one Bash process, and make artifact paths independent of the action's working directory.</p></div>
+
+  <h2>Current verification status</h2>
+  <div class="status">
+    <p><strong>What has been confirmed:</strong> earlier CI runs passed Flutter analysis/tests and the Android/iOS build steps; the Android 13 emulator successfully booted. The APK-path and shell-execution fixes have been committed to the feature branch.</p>
+    <p><strong>What is still pending:</strong> a fresh workflow run must confirm that the updated standalone script installs the APK and launches the app successfully. The emulator smoke test is not being described as passed until that run completes.</p>
+    <p><strong>Physical-device testing:</strong> emulator CI is useful for catching startup regressions, but real-device checks are still needed for exact alarms, background behavior, audio focus, compass accuracy and manufacturer-specific battery restrictions.</p>
+  </div>
+
+  <h2>What this project taught me</h2>
+  <ul>
+    <li>Offline-first design is a product decision: it reduces dependency on network availability for the app's most important daily workflows.</li>
+    <li>Background notifications require platform-specific engineering, not just a timer in the UI.</li>
+    <li>Cross-platform UI needs adaptive design, localization and RTL validation—not just a shared widget tree.</li>
+    <li>Release verification should inspect the artifact and launch the app, not stop at compilation.</li>
+    <li>CI infrastructure failures should be isolated from application failures before changing production code.</li>
+  </ul>
+  <h2>Explore the project</h2>
+  <p>Salawat is an ongoing personal engineering project. The repository contains the Flutter application, platform setup, bundled assets and CI workflow.</p>
+  <div class="links">
+    <a class="button" href="https://github.com/3bdalla3adil/AndroidPrayerTimesApp">View source repository ↗</a>
+    <a class="button" href="https://github.com/3bdalla3adil/AndroidPrayerTimesApp/actions">View CI runs ↗</a>
+    <a class="button" href="https://github.com/3bdalla3adil/AndroidPrayerTimesApp/pull/28">Follow development PR ↗</a>
+    <a class="button" href="../index.html">Back to portfolio ↗</a>
+  </div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · Software, mobile applications and digital systems.</div></footer>
+</body>
+</html>
