@@ -1,238 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport"    content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="">
-	<meta name="author"      content="Sergey Pozhilov (GetTemplate.com)">
-	
-	<title>Blog | AAHB-Services</title>
-
-	<link rel="shortcut icon" href="assets/images/gt_favicon.png">
-	
-	<!-- Bootstrap -->
-	<link href="http://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.no-icons.min.css" rel="stylesheet">
-	<!-- Icon font -->
-	<link href="http://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
-	<!-- Fonts -->
-	<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Alice|Open+Sans:400,300,700">
-	<!-- Custom styles -->
-	<link rel="stylesheet" href="assets/css/styles.css">
-
-	<!--[if lt IE 9]> <script src="assets/js/html5shiv.js"></script> <![endif]-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Engineering notes and case studies by Abdulla Bashir covering software development, Odoo ERP, Django, automation, cloud and practical delivery.">
+  <meta property="og:title" content="Engineering Notes & Case Studies — Abdulla Bashir">
+  <meta property="og:description" content="Practical engineering stories, project breakdowns and lessons from building business software.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Engineering Notes & Case Studies | Abdulla Bashir</title>
+  <style>
+    :root{--bg:#07111f;--bg2:#0b1728;--card:rgba(15,30,49,.72);--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--accent2:#8b7cff;--max:1160px;--r:24px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 5%,rgba(100,216,255,.10),transparent 30%),radial-gradient(circle at 10% 35%,rgba(139,124,255,.10),transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 40px));margin:auto}.mono{font-family:"JetBrains Mono",monospace}.muted{color:var(--muted)}
+    nav{position:sticky;top:0;z-index:50;background:rgba(7,17,31,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    nav .inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.brand img{width:42px;height:42px;display:block;filter:drop-shadow(0 5px 14px rgba(100,216,255,.16))}.brand-name span{color:var(--accent)}
+    .links{display:flex;gap:24px;align-items:center}.links a{font-size:.9rem;color:#c9d7e8;transition:color .2s}.links a:hover,.links a[aria-current=page]{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:rgba(100,216,255,.5)}.primary{background:linear-gradient(135deg,var(--accent),#91ecff);color:#03111d;border:0}.ghost{background:rgba(255,255,255,.03)}
+    .hero{padding:92px 0 52px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#c6d8eb;font:600 .76rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#6df3a5;box-shadow:0 0 16px #6df3a5}
+    h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:.98;letter-spacing:-.07em;margin:22px 0}.gradient{background:linear-gradient(110deg,#fff 10%,var(--accent) 58%,#a798ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:1.12rem;color:var(--muted);max-width:720px;margin:0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:20px 0 28px}.kicker{color:var(--accent);font:600 .76rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.13em}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.05em;margin:8px 0 0}.section-head p{max-width:490px;color:var(--muted);margin:0}
+    .featured{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:stretch;padding:30px;border:1px solid rgba(100,216,255,.22);border-radius:28px;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.13),transparent 35%),linear-gradient(135deg,rgba(17,38,62,.9),rgba(11,23,40,.8));box-shadow:0 25px 80px rgba(0,0,0,.18)}
+    .featured-visual{min-height:250px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 75% 20%,rgba(100,216,255,.2),transparent 35%),linear-gradient(135deg,#12253b,#0a1425);display:flex;flex-direction:column;justify-content:space-between;padding:24px;overflow:hidden}
+    .featured-visual i{font-size:2.4rem;color:var(--accent)}.featured-visual .mono{font-size:.78rem;color:#c6d8eb;letter-spacing:.12em;text-transform:uppercase}.featured-visual strong{font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.04em;max-width:360px}
+    .featured-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:.82rem}.tag{padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);font-size:.75rem;color:#c7d8e9}.featured h2{font-size:clamp(1.7rem,3.2vw,2.45rem);line-height:1.12;letter-spacing:-.05em;margin:17px 0 12px}.featured p{color:var(--muted);margin:0 0 22px}
+    .article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.article-card{min-width:0;display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(145deg,rgba(20,39,62,.78),rgba(8,19,33,.72));transition:transform .22s,border-color .22s,box-shadow .22s}.article-card:hover{transform:translateY(-4px);border-color:rgba(100,216,255,.4);box-shadow:0 20px 48px rgba(0,0,0,.22)}
+    .article-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(100,216,255,.2);border-radius:14px;background:rgba(100,216,255,.08);color:var(--accent);font-size:1.15rem;margin-bottom:20px}.article-card .meta{font-size:.76rem}.article-card h3{font-size:1.12rem;line-height:1.3;letter-spacing:-.025em;margin:12px 0 9px}.article-card p{font-size:.9rem;color:var(--muted);margin:0 0 18px}.read-link{margin-top:auto;display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-weight:700;font-size:.88rem}.read-link i{transition:transform .2s}.read-link:hover i{transform:translateX(4px)}
+    .empty-note{color:var(--muted);padding:20px 0}footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:.85rem;margin-top:90px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:900px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.featured-visual{min-height:190px}.links{gap:16px}}
+    @media(max-width:620px){.container{width:calc(100% - 26px)}nav .inner{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.links{order:3;width:100%;overflow-x:auto;padding:3px 0 5px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;font-size:.82rem}.hero{padding:58px 0 36px}.hero p{font-size:1rem}.section-head{display:block}.section-head p{margin-top:12px}.featured{padding:20px}.featured-visual{min-height:175px;padding:18px}.article-grid{grid-template-columns:1fr}.article-card{padding:21px}.footer-inner{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card,.btn,.read-link i{transition:none}.article-card:hover{transform:none}}
+  </style>
 </head>
-<body>
-
-<header id="header">
-	<div id="head" class="parallax" parallax-speed="1">
-		<h1 id="logo" class="text-center">
-			<img class="img-circle" src="assets/images/abdalla.png" alt="abdalla's image">
-			<span class="title">Abdulla Bashir's Blog</span>
-			<!-- <span class="tagline"></span> -->
-		</h1>
-	</div>
-
-	<nav class="navbar navbar-default navbar-sticky">
-		<div class="container-fluid">
-			
-			<div class="navbar-header">
-				<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
-			</div>
-			
-			<div class="navbar-collapse collapse">
-				
-				<ul class="nav navbar-nav">
-					<li><a href="index.html">Home</a></li>
-					<li><a href="about.html">About</a></li>
-					<li class="active"><a href="blog.html">Blog</a></li>
-				</ul>
-			
-			</div><!--/.nav-collapse -->			
-		</div>	
-	</nav>
-</header>
-
-<main id="main">
-
-	<div class="container">
-		<div class="row topspace">
-			<div class="col-sm-8 col-sm-offset-2">
-															
-				
-				<article class="post">
-					<header class="entry-header">
-						<div class="entry-meta"><span class="posted-on"><time class="entry-date published" datetime="2026-12-03">December 3, 2026</time></span></div>
-						<h1 class="entry-title"><a href="blog/coursehub-scrum-sprint-journey.html" rel="bookmark">Building CourseHub with Scrum: A Four-Sprint Engineering Journey</a></h1>
-					</header>
-					<div class="entry-content">
-						<p>A detailed internship case study covering all four CourseHub sprints: Django foundations, Creator Studio, student enrollment and classroom, progress tracking, reviews, catalogue search, testing and deployment.</p>
-						<p><a href="blog/coursehub-scrum-sprint-journey.html">Read the full case study →</a></p>
-					</div>
-				</article>
-
-				<article class="post">
-					<header class="entry-header">
-						<div class="entry-meta"><span class="posted-on"><time class="entry-date published" datetime="2026-12-03">December 3, 2026</time></span></div>
-						<h1 class="entry-title"><a href="blog/odoo-13-installment-ageing-and-ci-debugging.html" rel="bookmark">Making Odoo 13 Ageing Reports Understand Payment-Term Installments</a></h1>
-					</header>
-					<div class="entry-content">
-						<p>A practical engineering case study covering installment-level ageing, historical partial reconciliations, real invoice tests, and debugging PostgreSQL networking and container permissions in GitHub Actions.</p>
-						<p><a href="blog/odoo-13-installment-ageing-and-ci-debugging.html">Read the full case study →</a></p>
-					</div>
-				</article>
-
-				<article class="post">
-					<header class="entry-header">
-						<div class="entry-meta"> 
-							<span class="posted-on"><time class="entry-date published" date="2023-01-27">January 27, 2023</time></span>			
-						</div>
-						<h1 class="entry-title"><a href="single.html" rel="bookmark">Deploy PHP Script in 15 min !</a></h1>
-					</header>
-					<div class="entry-content">
-						<p>into a digital ocean droplet with the help of secure shell (SSH) to make encrypted connection
-							 .
-							</p>
-					</div>
-				</article>
- 				
- 				<article class="post">
-					<header class="entry-header">
- 						<div class="entry-meta"> 
- 							<span class="posted-on"><time class="entry-date published" date="2023">September 07, 2022</time></span>			
- 						</div> 
- 						<h1 class="entry-title"><a href="single.html" rel="bookmark">Bulk E-mail</a></h1>
-					</header> 
-					<div class="entry-content"> 
-						<p><img alt="" src="assets/images/mac.jpg"></p>
-						<p>	created an odoo module that allow user to choose whom the bulk e-mail will be sent to
-							</p> 
-					</div> 
-				</article>
-											
-				<article class="post">
-					<header class="entry-header">
- 						<div class="entry-meta"> 
- 							<span class="posted-on"><time class="entry-date published" date="2013-06-17">august 17, 2022</time></span>			
- 						</div> 
- 						<h1 class="entry-title"><a href="single.html" rel="bookmark">random dates Generator</a></h1>
-					</header> 
-					<div class="entry-content"> 
-						<p> an odoo module that allow user to generate a random dates within 
-							specific range and 1 message per each user that sent</p>
-					</div> 
-				</article><!-- #post-## -->
-											
-				<article class="post">
-					<header class="entry-header"> 
-						<div class="entry-meta"> 
-							<span class="posted-on"><time class="entry-date published" date="2023-2-17">july 3, 2022</time></span>			
-						</div>
-						<h1 class="entry-title"><a href="single.html" rel="bookmark">employee info api</a></h1>
-					</header>
-					<div class="entry-content">
-						<p> an odoo module that allow to send all employee information to an external entity
-						</p> 
-					</div>
- 				</article><!-- #post-## -->
-											
-				<article class="post">
-					<header class="entry-header">
- 						<div class="entry-meta"> 
- 							<span class="posted-on"><time class="entry-date published" date="2013-03-20">june 20, 2022</time></span>			
- 						</div>
-						<h1 class="entry-title"><a href="single.html" rel="bookmark">django api and arabic keyword processing tool</a></h1>
-					</header>
-					<div class="entry-content">
-						<p> a tool for information gathering  to process arabic keywords and api that find 
-							its translation from from an online dictionary website</p> 
-					</div>
-				</article><!-- #post-## --> 
-			</div> 
-		</div>
-
-		<!-- <center class="">
-			<ul class="pagination">
-				<li class="disabled"><a href="">&laquo;</a></li>
-				<li class="active"><a href="">1</a></li>
-				<li><a href="">2</a></li>
-				<li><a href="">3</a></li>
-				<li><a href="">4</a></li>
-				<li><a href="">5</a></li>
-				<li><a href="">6</a></li>
-				<li><a href="">&raquo;</a></li>
-			</ul>
-		</center> -->
-	
-
-	</div>	<!-- /container -->
-
+<body id="top">
+<nav><div class="container inner">
+  <a class="brand" href="index.html" aria-label="Abdulla Bashir home"><img src="assets/logo.svg" alt="" width="42" height="42"><span class="brand-name">Abdulla<span>.</span></span></a>
+  <div class="links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#case-studies">Case studies</a><a href="blog.html" aria-current="page">Blog</a><a href="index.html#contact">Contact</a>
+  </div>
+  <a class="btn primary" href="index.html">Back to portfolio <span aria-hidden="true">↗</span></a>
+</div></nav>
+<main>
+  <header class="hero container">
+    <span class="eyebrow"><span class="dot"></span> Engineering journal · Practical lessons</span>
+    <h1>Notes from building<br><span class="gradient">useful digital systems.</span></h1>
+    <p>Project breakdowns, implementation notes and lessons learned across software engineering, ERP, automation, cloud infrastructure and collaborative delivery.</p>
+  </header>
+  <section class="container" aria-labelledby="featured-title">
+    <div class="section-head"><div><div class="kicker">Featured case study</div><h2>From sprint backlog to a working learning platform.</h2></div><p>A complete look at the work, decisions and collaboration behind a four-sprint Django project.</p></div>
+    <article class="featured">
+      <div class="featured-copy">
+        <div class="meta"><span>December 3, 2026</span><span class="tag">Scrum</span><span class="tag">Django</span><span class="tag">Four sprints</span></div>
+        <h2 id="featured-title">Building CourseHub with Scrum: A Four-Sprint Engineering Journey</h2>
+        <p>How our EarTech internship team shaped a pre-recorded e-learning platform through four sprint goals—from Django foundations and instructor workflows to enrollment, progress tracking, reviews, catalogue search and quality checks.</p>
+        <a class="btn primary" href="blog/coursehub-scrum-sprint-journey.html">Read the case study <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured-visual" aria-hidden="true"><span class="mono">EARTECH · COURSEHUB</span><i class="fa-solid fa-diagram-project"></i><strong>Plan. Build. Review. Improve.</strong></div>
+    </article>
+  </section>
+  <section class="container" style="padding-top:82px" aria-labelledby="more-articles">
+    <div class="section-head"><div><div class="kicker">More from the journal</div><h2 id="more-articles">Engineering notes &amp; project stories.</h2></div><p>Older posts and technical walkthroughs from my development work.</p></div>
+    <div class="article-grid">
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-chart-column"></i></div><div class="meta"><span>December 3, 2026</span><span class="tag">Odoo · Accounting</span></div><h3>Making Odoo 13 Ageing Reports Understand Payment-Term Installments</h3><p>Installment-level ageing, historical partial reconciliations, real invoice tests and CI troubleshooting.</p><a class="read-link" href="blog/odoo-13-installment-ageing-and-ci-debugging.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div class="meta"><span>January 27, 2023</span><span class="tag">Deployment</span></div><h3>Deploy PHP Script in 15 min!</h3><p>A short deployment walkthrough using a DigitalOcean droplet and secure shell access.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-envelope"></i></div><div class="meta"><span>September 7, 2022</span><span class="tag">Odoo</span></div><h3>Bulk E-mail</h3><p>An Odoo module that lets users choose recipients for a bulk email workflow.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-calendar-days"></i></div><div class="meta"><span>August 17, 2022</span><span class="tag">Python · Odoo</span></div><h3>Random Dates Generator</h3><p>An Odoo utility for generating random dates within a defined range and sending individual messages.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-users"></i></div><div class="meta"><span>July 3, 2022</span><span class="tag">API · HR</span></div><h3>Employee Information API</h3><p>An Odoo integration concept for sharing employee information with an external system.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-language"></i></div><div class="meta"><span>June 20, 2022</span><span class="tag">Django · NLP</span></div><h3>Arabic Keyword Processing Tool</h3><p>A Django API for processing Arabic keywords and retrieving translations from an online dictionary.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+    </div>
+  </section>
 </main>
-
-<footer id="footer" class="topspace">
-	<div class="container">
-		<div class="row">
-			<div class="col-md-3 widget">
-				<h3 class="widget-title">Contact</h3>
-				<div class="widget-body">
-					<p>+249114648721<br>
-						<a href="mailto:3bdalla995@gmail.com">3bdalla995@gmail.com</a><br>
-						<br>
-						Sudan, khartoum bahri, 
-					</p>	
-				</div>
-			</div>
-
-			<div class="col-md-3 widget">
-				<h3 class="widget-title">Follow me</h3>
-				<div class="widget-body">
-					<p class="follow-me-icons">
-						<a href="https://twitter.com/3bdalla995"><i class="fa fa-twitter fa-2"></i></a>
-						<a href="https://t.me/3bdalla995"><i class="fa fa-telegram fa-2"></i></a> 
-						<a href="https://github.com/3bdalla3adil/"><i class="fa fa-github fa-2"></i></a>
-						<a href="https://www.facebook.com/abdalla.a.hassan.5"><i class="fa fa-facebook fa-2"></i></a>
-					</p>
-				</div>
-			</div>
-
-			<div class="col-md-3 widget">
-				<h3 class="widget-title">Life Experience</h3>
-				<div class="widget-body">
-					<p>9 to 5 work life is tough ,so people just break this routine by chitchating or entertainments!</p>
-					<p>In the mean time i enjoy reading technical articles and solving communities problems shared via facebook!</p>
-				</div>
-			</div>
-
-		</div> <!-- /row of widgets -->
-	</div>
-</footer>
-
-<footer id="underfooter">
-	<div class="container">
-		<div class="row">
-			
-			<div class="col-md-6 widget">
-				<div class="widget-body">
-					<p>Sudan, khartoum bahri,  </p>
-				</div>
-			</div>
-
-			<div class="col-md-6 widget">
-				<div class="widget-body">
-					<p class="text-right">
-						Copyright &copy; 2023, Initio<br> 
-						Design: <a href="http://www.gettemplate.com" rel="designer">Initio by GetTemplate</a> </p>
-				</div>
-			</div>
-
-		</div> <!-- /row of widgets -->
-	</div>
-</footer>
-
-
-
-<!-- JavaScript libs are placed at the end of the document so the pages load faster -->
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-<script src="http://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-<script src="assets/js/template.js"></script>
+<footer><div class="container footer-inner"><span>© 2026 Abdulla Bashir</span><span class="mono">SOFTWARE · ERP · AUTOMATION · CLOUD</span></div></footer>
 </body>
 </html>
