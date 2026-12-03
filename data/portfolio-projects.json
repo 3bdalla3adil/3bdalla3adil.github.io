@@ -1,5 +1,27 @@
 [
   {
+    "id": "coursehub-scrum",
+    "title": "CourseHub — Scrum E-Learning Platform",
+    "titleAr": "CourseHub — منصة تعليم إلكتروني بمنهجية Scrum",
+    "description": "Collaboratively developed a Django-based learning management system across four Scrum sprints, covering authentication, instructor Creator Studio, course curriculum, student enrollment, classroom progress, catalogue search, reviews, automated testing and deployment preparation.",
+    "descriptionAr": "المشاركة في تطوير منصة تعليم إلكتروني باستخدام Django عبر أربعة إصدارات Scrum، شملت المصادقة واستوديو المدرب والمناهج وتسجيل الطلاب والفصول وتتبع التقدم والبحث والتقييمات والاختبارات الآلية وتجهيز النشر.",
+    "category": "Full-Stack Development / Agile Delivery",
+    "techLine": "Python / Django / PostgreSQL / HTML / CSS / JavaScript / Scrum / Azure Boards / GitHub",
+    "tags": [
+      "Django",
+      "Python",
+      "Scrum",
+      "Azure Boards",
+      "GitHub",
+      "Automated Testing"
+    ],
+    "image": "",
+    "link": "blog/coursehub-scrum-sprint-journey.html",
+    "linkLabel": "Read case study",
+    "linkLabelAr": "اقرأ دراسة الحالة",
+    "featured": true
+  },
+  {
     "id": "property-management",
     "title": "Property Management Platform",
     "titleAr": "منصة إدارة العقارات",
