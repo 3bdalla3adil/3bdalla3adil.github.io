@@ -80,5 +80,27 @@
     ],
     "link": "odo-deployment.html",
     "image": ""
+  },
+  {
+    "id": "coursehub-scrum-four-sprints",
+    "title": "Building CourseHub with Scrum: A Four-Sprint Engineering Journey",
+    "titleAr": "بناء منصة CourseHub باستخدام منهجية Scrum عبر أربع دورات تطوير",
+    "summary": "Worked with EarTech Team A to deliver a Django learning platform incrementally across four Scrum sprints, contributing instructor tools, student dashboard workflows, course progress and review testing.",
+    "summaryAr": "العمل مع فريق EarTech لبناء منصة تعليمية باستخدام Django على أربع دورات Scrum، مع المساهمة في أدوات المدرّس ولوحة الطالب وتتبع التقدم واختبارات التقييم.",
+    "challenge": "A broad learning-platform backlog had interdependent features across accounts, courses, curriculum, enrollment, lesson progress, reviews and catalogue discovery. Shared Django URLs, models and templates also required careful coordination between contributors.",
+    "solution": "Delivered work through Azure Boards tasks, focused Git branches and reviewed GitHub pull requests. My contributions included the Creator Studio instructor list and ownership filtering (AB#3296), Student Dashboard enrollment and progress experience (AB#3315), and review-submission test coverage around enrollment, completion thresholds, ratings and duplicate protection (AB#3332).",
+    "outcome": "A documented four-sprint delivery journey with integrated product features, peer-reviewed changes and growing automated test coverage. The case study distinguishes individual contributions from team-wide sprint delivery and records implementation lessons and pull-request history.",
+    "outcomeAr": "توثيق رحلة تطوير عبر أربع دورات، مع ميزات متكاملة ومراجعات زملاء واختبارات آلية متزايدة، مع توضيح المساهمات الفردية مقابل إنجازات الفريق.",
+    "category": "Django / Agile Delivery",
+    "tags": [
+      "Scrum",
+      "Django",
+      "Python",
+      "Azure Boards",
+      "GitHub PRs",
+      "Automated Testing"
+    ],
+    "link": "blog/coursehub-scrum-sprint-journey.html",
+    "image": ""
   }
 ]
