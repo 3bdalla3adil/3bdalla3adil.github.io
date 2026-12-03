@@ -23,7 +23,8 @@
     nav .inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.brand img{width:42px;height:42px;display:block;filter:drop-shadow(0 5px 14px rgba(100,216,255,.16))}.brand-name span{color:var(--accent)}
     .links{display:flex;gap:24px;align-items:center}.links a{font-size:.9rem;color:#c9d7e8;transition:color .2s}.links a:hover,.links a[aria-current=page]{color:var(--accent)}
-    .nav-actions{display:flex;align-items:center;gap:10px}.lang-toggle{font:700 .85rem Inter,system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.03);color:var(--text)}\n    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:rgba(100,216,255,.5)}.primary{background:linear-gradient(135deg,var(--accent),#91ecff);color:#03111d;border:0}.ghost{background:rgba(255,255,255,.03)}
+    .nav-actions{display:flex;align-items:center;gap:10px}.lang-toggle{font:700 .85rem Inter,system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.03);color:var(--text)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:rgba(100,216,255,.5)}.primary{background:linear-gradient(135deg,var(--accent),#91ecff);color:#03111d;border:0}.ghost{background:rgba(255,255,255,.03)}
     .hero{padding:92px 0 52px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#c6d8eb;font:600 .76rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#6df3a5;box-shadow:0 0 16px #6df3a5}
     h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:.98;letter-spacing:-.07em;margin:22px 0}.gradient{background:linear-gradient(110deg,#fff 10%,var(--accent) 58%,#a798ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:1.12rem;color:var(--muted);max-width:720px;margin:0}
     .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:20px 0 28px}.kicker{color:var(--accent);font:600 .76rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.13em}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.05em;margin:8px 0 0}.section-head p{max-width:490px;color:var(--muted);margin:0}
@@ -36,7 +37,9 @@
     .empty-note{color:var(--muted);padding:20px 0}footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:.85rem;margin-top:90px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
     @media(max-width:900px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.featured-visual{min-height:190px}.links{gap:16px}}
     @media(max-width:620px){.container{width:calc(100% - 26px)}nav .inner{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.links{order:3;width:100%;overflow-x:auto;padding:3px 0 5px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;font-size:.82rem}.hero{padding:58px 0 36px}.hero p{font-size:1rem}.section-head{display:block}.section-head p{margin-top:12px}.featured{padding:20px}.featured-visual{min-height:175px;padding:18px}.article-grid{grid-template-columns:1fr}.article-card{padding:21px}.footer-inner{flex-direction:column}}
-    html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}html[dir="rtl"] .hero,html[dir="rtl"] .section-head,html[dir="rtl"] .featured-copy,html[dir="rtl"] .article-card,html[dir="rtl"] footer{text-align:right}html[dir="rtl"] .links{direction:rtl}html[dir="rtl"] .read-link{flex-direction:row-reverse}html[dir="rtl"] .read-link:hover i{transform:translateX(-4px)}html[dir="rtl"] .featured-visual{direction:rtl}html[dir="rtl"] .nav-actions{direction:ltr}\n    @media(max-width:620px){.nav-actions{margin-left:auto}.nav-actions .btn{padding:9px 12px;font-size:.78rem}}\n    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card,.btn,.read-link i{transition:none}.article-card:hover{transform:none}}
+    html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}html[dir="rtl"] .hero,html[dir="rtl"] .section-head,html[dir="rtl"] .featured-copy,html[dir="rtl"] .article-card,html[dir="rtl"] footer{text-align:right}html[dir="rtl"] .links{direction:rtl}html[dir="rtl"] .read-link{flex-direction:row-reverse}html[dir="rtl"] .read-link:hover i{transform:translateX(-4px)}html[dir="rtl"] .featured-visual{direction:rtl}html[dir="rtl"] .nav-actions{direction:ltr}
+    @media(max-width:620px){.nav-actions{margin-left:auto}.nav-actions .btn{padding:9px 12px;font-size:.78rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card,.btn,.read-link i{transition:none}.article-card:hover{transform:none}}
   </style>
 </head>
 <body id="top">
@@ -146,5 +149,6 @@
   try { saved = localStorage.getItem('blog-language') || 'en'; } catch (_) {}
   applyLanguage(saved === 'ar' ? 'ar' : 'en');
 })();
-</script>\n</body>
+</script>
+</body>
 </html>
