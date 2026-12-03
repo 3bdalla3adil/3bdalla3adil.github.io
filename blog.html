@@ -23,7 +23,7 @@
     nav .inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.brand img{width:42px;height:42px;display:block;filter:drop-shadow(0 5px 14px rgba(100,216,255,.16))}.brand-name span{color:var(--accent)}
     .links{display:flex;gap:24px;align-items:center}.links a{font-size:.9rem;color:#c9d7e8;transition:color .2s}.links a:hover,.links a[aria-current=page]{color:var(--accent)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:rgba(100,216,255,.5)}.primary{background:linear-gradient(135deg,var(--accent),#91ecff);color:#03111d;border:0}.ghost{background:rgba(255,255,255,.03)}
+    .nav-actions{display:flex;align-items:center;gap:10px}.lang-toggle{font:700 .85rem Inter,system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.03);color:var(--text)}\n    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:rgba(100,216,255,.5)}.primary{background:linear-gradient(135deg,var(--accent),#91ecff);color:#03111d;border:0}.ghost{background:rgba(255,255,255,.03)}
     .hero{padding:92px 0 52px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#c6d8eb;font:600 .76rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#6df3a5;box-shadow:0 0 16px #6df3a5}
     h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:.98;letter-spacing:-.07em;margin:22px 0}.gradient{background:linear-gradient(110deg,#fff 10%,var(--accent) 58%,#a798ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:1.12rem;color:var(--muted);max-width:720px;margin:0}
     .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:20px 0 28px}.kicker{color:var(--accent);font:600 .76rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.13em}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.05em;margin:8px 0 0}.section-head p{max-width:490px;color:var(--muted);margin:0}
@@ -36,7 +36,7 @@
     .empty-note{color:var(--muted);padding:20px 0}footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:.85rem;margin-top:90px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
     @media(max-width:900px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.featured-visual{min-height:190px}.links{gap:16px}}
     @media(max-width:620px){.container{width:calc(100% - 26px)}nav .inner{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.links{order:3;width:100%;overflow-x:auto;padding:3px 0 5px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;font-size:.82rem}.hero{padding:58px 0 36px}.hero p{font-size:1rem}.section-head{display:block}.section-head p{margin-top:12px}.featured{padding:20px}.featured-visual{min-height:175px;padding:18px}.article-grid{grid-template-columns:1fr}.article-card{padding:21px}.footer-inner{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card,.btn,.read-link i{transition:none}.article-card:hover{transform:none}}
+    html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}html[dir="rtl"] .hero,html[dir="rtl"] .section-head,html[dir="rtl"] .featured-copy,html[dir="rtl"] .article-card,html[dir="rtl"] footer{text-align:right}html[dir="rtl"] .links{direction:rtl}html[dir="rtl"] .read-link{flex-direction:row-reverse}html[dir="rtl"] .read-link:hover i{transform:translateX(-4px)}html[dir="rtl"] .featured-visual{direction:rtl}html[dir="rtl"] .nav-actions{direction:ltr}\n    @media(max-width:620px){.nav-actions{margin-left:auto}.nav-actions .btn{padding:9px 12px;font-size:.78rem}}\n    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-card,.btn,.read-link i{transition:none}.article-card:hover{transform:none}}
   </style>
 </head>
 <body id="top">
@@ -45,38 +45,106 @@
   <div class="links" aria-label="Main navigation">
     <a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#case-studies">Case studies</a><a href="blog.html" aria-current="page">Blog</a><a href="index.html#contact">Contact</a>
   </div>
-  <a class="btn primary" href="index.html">Back to portfolio <span aria-hidden="true">↗</span></a>
+  <div class="nav-actions"><button class="btn ghost lang-toggle" id="languageToggle" type="button" aria-label="Switch language">العربية</button><a class="btn primary" href="index.html" data-i18n="backPortfolio">Back to portfolio <span aria-hidden="true">↗</span></a></div>
 </div></nav>
 <main>
   <header class="hero container">
-    <span class="eyebrow"><span class="dot"></span> Engineering journal · Practical lessons</span>
-    <h1>Notes from building<br><span class="gradient">useful digital systems.</span></h1>
-    <p>Project breakdowns, implementation notes and lessons learned across software engineering, ERP, automation, cloud infrastructure and collaborative delivery.</p>
+    <span class="eyebrow" data-i18n="eyebrow"><span class="dot"></span> Engineering journal · Practical lessons</span>
+    <h1 data-i18n="heroTitle">Notes from building<br><span class="gradient">useful digital systems.</span></h1>
+    <p data-i18n="heroDescription">Project breakdowns, implementation notes and lessons learned across software engineering, ERP, automation, cloud infrastructure and collaborative delivery.</p>
   </header>
   <section class="container" aria-labelledby="featured-title">
-    <div class="section-head"><div><div class="kicker">Featured case study</div><h2>From sprint backlog to a working learning platform.</h2></div><p>A complete look at the work, decisions and collaboration behind a four-sprint Django project.</p></div>
+    <div class="section-head"><div><div class="kicker" data-i18n="featuredKicker">Featured case study</div><h2 data-i18n="featuredHeading">From sprint backlog to a working learning platform.</h2></div><p data-i18n="featuredIntro">A complete look at the work, decisions and collaboration behind a four-sprint Django project.</p></div>
     <article class="featured">
       <div class="featured-copy">
         <div class="meta"><span>December 3, 2026</span><span class="tag">Scrum</span><span class="tag">Django</span><span class="tag">Four sprints</span></div>
-        <h2 id="featured-title">Building CourseHub with Scrum: A Four-Sprint Engineering Journey</h2>
-        <p>How our EarTech internship team shaped a pre-recorded e-learning platform through four sprint goals—from Django foundations and instructor workflows to enrollment, progress tracking, reviews, catalogue search and quality checks.</p>
-        <a class="btn primary" href="blog/coursehub-scrum-sprint-journey.html">Read the case study <span aria-hidden="true">→</span></a>
+        <h2 id="featured-title" data-i18n="featuredTitle">Building CourseHub with Scrum: A Four-Sprint Engineering Journey</h2>
+        <p data-i18n="featuredDescription">How our EarTech internship team shaped a pre-recorded e-learning platform through four sprint goals—from Django foundations and instructor workflows to enrollment, progress tracking, reviews, catalogue search and quality checks.</p>
+        <a class="btn primary" href="blog/coursehub-scrum-sprint-journey.html" data-i18n="readCaseStudy">Read the case study <span aria-hidden="true">→</span></a>
       </div>
       <div class="featured-visual" aria-hidden="true"><span class="mono">EARTECH · COURSEHUB</span><i class="fa-solid fa-diagram-project"></i><strong>Plan. Build. Review. Improve.</strong></div>
     </article>
   </section>
   <section class="container" style="padding-top:82px" aria-labelledby="more-articles">
-    <div class="section-head"><div><div class="kicker">More from the journal</div><h2 id="more-articles">Engineering notes &amp; project stories.</h2></div><p>Older posts and technical walkthroughs from my development work.</p></div>
+    <div class="section-head"><div><div class="kicker" data-i18n="moreKicker">More from the journal</div><h2 id="more-articles" data-i18n="moreHeading">Engineering notes &amp; project stories.</h2></div><p data-i18n="moreIntro">Older posts and technical walkthroughs from my development work.</p></div>
     <div class="article-grid">
-      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-chart-column"></i></div><div class="meta"><span>December 3, 2026</span><span class="tag">Odoo · Accounting</span></div><h3>Making Odoo 13 Ageing Reports Understand Payment-Term Installments</h3><p>Installment-level ageing, historical partial reconciliations, real invoice tests and CI troubleshooting.</p><a class="read-link" href="blog/odoo-13-installment-ageing-and-ci-debugging.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
-      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div class="meta"><span>January 27, 2023</span><span class="tag">Deployment</span></div><h3>Deploy PHP Script in 15 min!</h3><p>A short deployment walkthrough using a DigitalOcean droplet and secure shell access.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
-      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-envelope"></i></div><div class="meta"><span>September 7, 2022</span><span class="tag">Odoo</span></div><h3>Bulk E-mail</h3><p>An Odoo module that lets users choose recipients for a bulk email workflow.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
-      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-calendar-days"></i></div><div class="meta"><span>August 17, 2022</span><span class="tag">Python · Odoo</span></div><h3>Random Dates Generator</h3><p>An Odoo utility for generating random dates within a defined range and sending individual messages.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
-      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-users"></i></div><div class="meta"><span>July 3, 2022</span><span class="tag">API · HR</span></div><h3>Employee Information API</h3><p>An Odoo integration concept for sharing employee information with an external system.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
-      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-language"></i></div><div class="meta"><span>June 20, 2022</span><span class="tag">Django · NLP</span></div><h3>Arabic Keyword Processing Tool</h3><p>A Django API for processing Arabic keywords and retrieving translations from an online dictionary.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-chart-column"></i></div><div class="meta"><span>December 3, 2026</span><span class="tag">Odoo · Accounting</span></div><h3 data-i18n="odooTitle">Making Odoo 13 Ageing Reports Understand Payment-Term Installments</h3><p data-i18n="odooDescription">Installment-level ageing, historical partial reconciliations, real invoice tests and CI troubleshooting.</p><a class="read-link" href="blog/odoo-13-installment-ageing-and-ci-debugging.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div class="meta"><span>January 27, 2023</span><span class="tag">Deployment</span></div><h3 data-i18n="phpTitle">Deploy PHP Script in 15 min!</h3><p data-i18n="phpDescription">A short deployment walkthrough using a DigitalOcean droplet and secure shell access.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-envelope"></i></div><div class="meta"><span>September 7, 2022</span><span class="tag">Odoo</span></div><h3 data-i18n="emailTitle">Bulk E-mail</h3><p data-i18n="emailDescription">An Odoo module that lets users choose recipients for a bulk email workflow.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-calendar-days"></i></div><div class="meta"><span>August 17, 2022</span><span class="tag">Python · Odoo</span></div><h3 data-i18n="datesTitle">Random Dates Generator</h3><p data-i18n="datesDescription">An Odoo utility for generating random dates within a defined range and sending individual messages.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-users"></i></div><div class="meta"><span>July 3, 2022</span><span class="tag">API · HR</span></div><h3 data-i18n="employeeTitle">Employee Information API</h3><p data-i18n="employeeDescription">An Odoo integration concept for sharing employee information with an external system.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
+      <article class="article-card"><div class="article-icon"><i class="fa-solid fa-language"></i></div><div class="meta"><span>June 20, 2022</span><span class="tag">Django · NLP</span></div><h3 data-i18n="keywordTitle">Arabic Keyword Processing Tool</h3><p data-i18n="keywordDescription">A Django API for processing Arabic keywords and retrieving translations from an online dictionary.</p><a class="read-link" href="single.html">Read article <i class="fa-solid fa-arrow-right"></i></a></article>
     </div>
   </section>
 </main>
 <footer><div class="container footer-inner"><span>© 2026 Abdulla Bashir</span><span class="mono">SOFTWARE · ERP · AUTOMATION · CLOUD</span></div></footer>
-</body>
+
+<script>
+(() => {
+  const translations = {
+    en: {
+      backPortfolio:'Back to portfolio <span aria-hidden="true">↗</span>',
+      eyebrow:'<span class="dot"></span> Engineering journal · Practical lessons',
+      heroTitle:'Notes from building<br><span class="gradient">useful digital systems.</span>',
+      heroDescription:'Project breakdowns, implementation notes and lessons learned across software engineering, ERP, automation, cloud infrastructure and collaborative delivery.',
+      featuredKicker:'Featured case study', featuredHeading:'From sprint backlog to a working learning platform.',
+      featuredIntro:'A complete look at the work, decisions and collaboration behind a four-sprint Django project.',
+      featuredTitle:'Building CourseHub with Scrum: A Four-Sprint Engineering Journey',
+      featuredDescription:'How our EarTech internship team shaped a pre-recorded e-learning platform through four sprint goals—from Django foundations and instructor workflows to enrollment, progress tracking, reviews, catalogue search and quality checks.',
+      readCaseStudy:'Read the case study <span aria-hidden="true">→</span>',
+      moreKicker:'More from the journal', moreHeading:'Engineering notes &amp; project stories.',
+      moreIntro:'Older posts and technical walkthroughs from my development work.',
+      odooTitle:'Making Odoo 13 Ageing Reports Understand Payment-Term Installments',
+      odooDescription:'Installment-level ageing, historical partial reconciliations, real invoice tests and CI troubleshooting.',
+      phpTitle:'Deploy PHP Script in 15 min!', phpDescription:'A short deployment walkthrough using a DigitalOcean droplet and secure shell access.',
+      emailTitle:'Bulk E-mail', emailDescription:'An Odoo module that lets users choose recipients for a bulk email workflow.',
+      datesTitle:'Random Dates Generator', datesDescription:'An Odoo utility for generating random dates within a defined range and sending individual messages.',
+      employeeTitle:'Employee Information API', employeeDescription:'An Odoo integration concept for sharing employee information with an external system.',
+      keywordTitle:'Arabic Keyword Processing Tool', keywordDescription:'A Django API for processing Arabic keywords and retrieving translations from an online dictionary.'
+    },
+    ar: {
+      backPortfolio:'العودة إلى معرض الأعمال <span aria-hidden="true">↗</span>',
+      eyebrow:'<span class="dot"></span> مدونة هندسية · دروس عملية',
+      heroTitle:'ملاحظات من بناء<br><span class="gradient">أنظمة رقمية مفيدة.</span>',
+      heroDescription:'تفاصيل المشاريع، وملاحظات التنفيذ، والدروس المستفادة في هندسة البرمجيات وأنظمة ERP والأتمتة والبنية السحابية والعمل الجماعي.',
+      featuredKicker:'دراسة حالة مميزة', featuredHeading:'من قائمة مهام السبرنت إلى منصة تعليمية متكاملة.',
+      featuredIntro:'نظرة شاملة على العمل والقرارات والتعاون في مشروع Django نُفّذ عبر أربعة سبرنتات.',
+      featuredTitle:'بناء CourseHub باستخدام Scrum: رحلة هندسية عبر أربعة سبرنتات',
+      featuredDescription:'كيف طوّر فريق التدريب في EarTech منصة تعليم إلكتروني عبر أربعة أهداف للسبرنت، بدءاً من تأسيس Django وسير عمل المدرّسين، وصولاً إلى التسجيل وتتبع التقدم والتقييمات والبحث والاختبارات.',
+      readCaseStudy:'اقرأ دراسة الحالة <span aria-hidden="true">←</span>',
+      moreKicker:'المزيد من المقالات', moreHeading:'ملاحظات هندسية وقصص من المشاريع.',
+      moreIntro:'مقالات سابقة وشروحات تقنية من أعمالي في تطوير البرمجيات.',
+      odooTitle:'تطوير تقرير أعمار الديون في Odoo 13 لدعم أقساط شروط الدفع',
+      odooDescription:'احتساب الأعمار على مستوى الأقساط، والتسويات الجزئية التاريخية، واختبارات الفواتير الفعلية ومعالجة أخطاء CI.',
+      phpTitle:'نشر سكربت PHP خلال 15 دقيقة!',
+      phpDescription:'شرح مختصر للنشر باستخدام خادم DigitalOcean والاتصال الآمن عبر SSH.',
+      emailTitle:'البريد الإلكتروني الجماعي',
+      emailDescription:'إضافة Odoo تتيح للمستخدمين اختيار المستلمين وإرسال رسائل بريد إلكتروني جماعية.',
+      datesTitle:'مولّد التواريخ العشوائية',
+      datesDescription:'أداة في Odoo لإنشاء تواريخ عشوائية ضمن نطاق محدد وإرسال رسائل فردية.',
+      employeeTitle:'واجهة API لمعلومات الموظفين',
+      employeeDescription:'فكرة تكامل مع Odoo لمشاركة معلومات الموظفين مع نظام خارجي.',
+      keywordTitle:'أداة معالجة الكلمات المفتاحية العربية',
+      keywordDescription:'واجهة Django لمعالجة الكلمات المفتاحية العربية وجلب ترجماتها من قاموس إلكتروني.'
+    }
+  };
+  const button = document.getElementById('languageToggle');
+  const applyLanguage = (lang) => {
+    const dict = translations[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const value = dict[node.dataset.i18n];
+      if (value) node.innerHTML = value;
+    });
+    button.textContent = lang === 'ar' ? 'English' : 'العربية';
+    button.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    try { localStorage.setItem('blog-language', lang); } catch (_) {}
+  };
+  button.addEventListener('click', () => applyLanguage(document.documentElement.lang === 'en' ? 'ar' : 'en'));
+  let saved = 'en';
+  try { saved = localStorage.getItem('blog-language') || 'en'; } catch (_) {}
+  applyLanguage(saved === 'ar' ? 'ar' : 'en');
+})();
+</script>\n</body>
 </html>
