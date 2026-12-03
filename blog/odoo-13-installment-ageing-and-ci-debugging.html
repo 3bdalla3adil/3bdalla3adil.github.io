@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="An engineering case study on installment-aware ageing reports in Odoo 13, historical partial reconciliations, real payment-term invoice tests and GitHub Actions CI debugging.">
+  <meta property="og:title" content="Odoo 13 Installment-Aware Ageing Reports — Abdulla Bashir">
+  <meta property="og:description" content="From payment-term accounting logic to real invoice tests and debugging a containerized Odoo 13 GitHub Actions workflow.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/odoo-13-installment-ageing-and-ci-debugging.html">
+  <title>Odoo 13 Installment-Aware Ageing Reports | Abdulla Bashir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--max:900px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.10),transparent 28%),var(--bg);color:var(--text);font:16px/1.8 Inter,system-ui,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    nav{border-bottom:1px solid var(--line);background:rgba(7,17,31,.88)}nav .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:18px;font-size:.88rem;color:var(--muted)}
+    header.hero{padding:76px 0 44px}.eyebrow{font:600 .76rem "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2.3rem,6vw,4.3rem);line-height:1.07;letter-spacing:-.065em;margin:18px 0}.lead{font-size:1.16rem;color:#c0d0e2;max-width:790px}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;color:var(--muted);font-size:.86rem}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.025)}
+    .hero-card,.status,.tile{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .hero-card{margin-top:32px;padding:24px;border-color:rgba(100,216,255,.2);background:linear-gradient(135deg,rgba(19,44,69,.9),rgba(11,23,40,.9))}
+    .hero-card strong{display:block;font-size:1.08rem;margin-bottom:6px}.hero-card p{margin:0;color:var(--muted)}
+    main{padding:10px 0 76px}.content{max-width:760px;margin:auto}h2{font-size:1.75rem;letter-spacing:-.04em;margin:48px 0 13px;line-height:1.2}h3{font-size:1.14rem;margin:25px 0 8px}p{color:#c1cfe0;margin:0 0 16px}
+    ul,ol{color:#c1cfe0;padding-left:24px}li{margin:8px 0}.callout{padding:19px 21px;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:rgba(100,216,255,.06);margin:23px 0}.callout p{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{padding:17px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:.9rem;color:var(--muted)}
+    code{font:.88em "JetBrains Mono",monospace;color:#bceeff;background:rgba(100,216,255,.08);padding:2px 6px;border-radius:6px}pre{overflow:auto;padding:17px;border:1px solid var(--line);border-radius:14px;background:#050c16;color:#cde6f5;font:.83rem/1.7 "JetBrains Mono",monospace}
+    .status{padding:19px;margin:22px 0}.status strong{color:#fff}.status p{margin:7px 0 0}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-flex;padding:10px 15px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.08);font-weight:700}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.85rem}
+    @media(max-width:620px){header.hero{padding:52px 0 32px}.grid{grid-template-columns:1fr}.navlinks{gap:11px;font-size:.82rem}.hero-card{padding:19px}h2{font-size:1.52rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a><a href="https://github.com/3bdalla3adil/addons/tree/feat/aged-installment-reports">Source branch</a></div></div></nav>
+<header class="hero wrap">
+  <div class="eyebrow">ERP engineering · Odoo 13 · Accounting reports · CI/CD</div>
+  <h1>Making Odoo 13 Ageing Reports Understand Payment-Term Installments</h1>
+  <p class="lead">A real-world engineering journey through accounting logic, historical reconciliation, automated invoice tests and the less glamorous—but essential—work of getting an Odoo 13 test environment running reliably in GitHub Actions.</p>
+  <div class="meta"><span>By Abdulla Bashir</span><span>December 3, 2026</span><span class="tag">Technical case study</span><span class="tag">Odoo 13</span><span class="tag">Python / PostgreSQL</span></div>
+  <div class="hero-card"><strong>The problem in one sentence</strong><p>An invoice paid in installments must be aged by the due date and remaining balance of each actual receivable/payable journal item—not by treating the whole invoice as one amount with one due date.</p></div>
+</header>
+<main><article class="content">
+  <h2>Why invoice-level ageing is not enough</h2>
+  <p>In accounting, a payment term can split one invoice into several scheduled obligations. If a customer invoice totals 30,000 and the payment term creates three installments of 10,000 due on different dates, each installment can be in a different ageing bucket on the same reporting date.</p>
+  <p>A report that ages only the invoice total or relies on a single invoice date can therefore misstate what is overdue and what is not yet due. The report needs to respect the individual receivable or payable journal items generated by Odoo.</p>
+  <div class="grid">
+    <div class="tile"><b>Invoice total</b><span>30,000</span></div>
+    <div class="tile"><b>Payment schedule</b><span>3 × 10,000 installments</span></div>
+    <div class="tile"><b>Due dates</b><span>December 16, December 31, 2026 and January 15, 2027</span></div>
+    <div class="tile"><b>Expected behaviour</b><span>Each amount is aged independently using its own maturity date.</span></div>
+  </div>
+
+  <h2>Start with Odoo's accounting records</h2>
+  <p>The key design decision was to use Odoo's own <code>account.move.line</code> records as the source of truth. When an invoice is posted with a payment term, Odoo generates the receivable/payable journal items and assigns their actual <code>date_maturity</code> values.</p>
+  <p>That avoids inventing a second installment schedule in a custom model. The reporting extension reads the posted journal items, filters them by company, partner, account type and report date, then classifies each remaining amount using its maturity date.</p>
+  <div class="callout"><p><strong>Implementation principle:</strong> do not reconstruct accounting schedules when the ERP has already generated the authoritative journal entries. Extend the reporting calculation around those entries.</p></div>
+
+  <h2>Historical balances and partial reconciliation</h2>
+  <p>Ageing is a point-in-time report. A payment reconciled after the report date must not rewrite the balance that the report would have shown in the past.</p>
+  <p>The shared calculation service therefore starts from the move line's company-currency balance and applies partial reconciliations only when their <code>max_date</code> is on or before the requested as-of date. It also converts amounts using the report date context when a target currency is requested.</p>
+  <h3>Example: a payment after the snapshot date</h3>
+  <ol>
+    <li>The first installment is 10,000 and is due on December 16.</li>
+    <li>A payment of 4,000 is reconciled on December 20.</li>
+    <li>For a report dated December 19, the historical residual remains 10,000 because that reconciliation had not happened yet.</li>
+    <li>For a report dated December 21, the residual becomes 6,000.</li>
+  </ol>
+  <p>This distinction is important: the current residual on a journal item is not necessarily the residual that existed on an earlier reporting date.</p>
+
+  <h2>Extending the dynamic Partner Ageing report</h2>
+  <p>The custom addon, <code>account_aged_installment_reports</code>, introduces a reusable historical-residual and bucket-classification service, then extends <code>ins.partner.ageing</code> to aggregate actual journal items per partner and per ageing period.</p>
+  <ul>
+    <li>Build the ageing periods using the report's existing bucket configuration.</li>
+    <li>Find posted receivable/payable move lines up to the selected as-of date.</li>
+    <li>Calculate each line's historical residual using reconciliation dates.</li>
+    <li>Place that residual into the bucket determined by its own maturity date.</li>
+    <li>Provide detail rows at move-line level so installment dates and balances remain traceable.</li>
+  </ul>
+  <p>The work also reviewed the Odoo 13 <code>accounting_pdf_reports</code> Aged Partner Balance implementation. Its native calculation already works with individual receivable/payable lines and reconciliation cut-off dates, so the initial scope deliberately left that report's calculation untouched rather than adding a duplicate override without evidence that it was needed.</p>
+
+  <h2>Testing the actual payment-term workflow</h2>
+  <p>A test that manually creates three receivable journal items can validate the ageing engine, but it cannot prove that Odoo's payment-term engine creates the expected installment lines. I added a separate integration-style test that creates a real customer invoice and lets Odoo generate those entries.</p>
+  <p>The test creates a 15/30/45-day payment term, posts a 30,000 customer invoice and inspects the resulting receivable lines. It checks that there are exactly three lines, each has a 10,000 balance, and the maturity dates match the payment term: December 16, December 31, 2026 and January 15, 2027.</p>
+  <pre>invoice.action_post()
+
+receivable_lines = invoice.line_ids.filtered(
+    lambda line: line.account_id == receivable_account
+).sorted('date_maturity')
+
+assert len(receivable_lines) == 3
+assert sum(receivable_lines.mapped('balance')) == 30000</pre>
+  <p>Additional tests cover bucket assignment, partial reconciliation cut-off dates, historical residuals, partner totals and detailed rows. The real-invoice test is especially useful because it exercises the Odoo accounting workflow rather than relying only on handcrafted test data.</p>
+
+  <h2>Taking the test environment to GitHub Actions</h2>
+  <p>To make the work repeatable, I added a GitHub Actions workflow that runs the addon tests against Odoo 13 and PostgreSQL 13. This turned out to be a useful lesson in separating application failures from CI infrastructure failures.</p>
+  <h3>Challenge 1 — PostgreSQL networking</h3>
+  <p>The first workflow version ran Odoo in a separate Docker container and tried to connect to PostgreSQL through <code>127.0.0.1</code>. Inside that container, localhost referred to the Odoo container itself, not the PostgreSQL service. The fix was to run the job in the Odoo container on the GitHub Actions job network and connect through the service hostname <code>postgres</code>.</p>
+  <h3>Challenge 2 — checkout permissions</h3>
+  <p>After networking was corrected, the workflow failed before the test command even started. The Odoo image runs as a non-root user, and <code>actions/checkout</code> could not write its runner state file under the mounted GitHub Actions workspace. The log reported an <code>EACCES: permission denied</code> error. The job container was configured with <code>--user 0:0</code> so checkout could complete.</p>
+  <h3>Challenge 3 — verify the test stage, not just the setup</h3>
+  <p>Once the container setup and checkout passed, the workflow finally reached the Odoo test command. That is a meaningful milestone, but it is not the same as a green test suite. A successful database health check or checkout step cannot be reported as proof that the module tests passed.</p>
+  <div class="status">
+    <strong>Verification status at publication</strong>
+    <p>The latest observed run had successfully initialized the containers and completed checkout, then entered the Odoo test step. A final successful workflow conclusion had not yet been confirmed. The test suite is therefore documented as in progress—not as passed.</p>
+    <p><a href="https://github.com/3bdalla3adil/addons/actions">Open the repository's GitHub Actions runs</a> for the latest status.</p>
+  </div>
+
+  <h2>Scope boundaries matter</h2>
+  <p>This change is focused on ageing reports. It does not change the separate customer collection report or sales commission calculations. Those workflows have different business rules—for example, identifying manual journal-entry collections through references such as <code>payment from</code> and accounting for payments against sales orders that have not yet been invoiced. Keeping those concerns separate avoids unintentionally changing operational reporting while fixing installment ageing.</p>
+
+  <h2>What this work reinforced</h2>
+  <ul>
+    <li>Use the ERP's posted journal items as the source of truth for payment-term installments.</li>
+    <li>Historical reporting must respect reconciliation dates, not just today's residual balance.</li>
+    <li>Test both the calculation logic and the real document workflow that produces the accounting data.</li>
+    <li>Debug CI in layers: container startup, database readiness, checkout permissions, Odoo initialization and finally test assertions.</li>
+    <li>Report verification honestly. A workflow reaching the test step is progress, not a passing result.</li>
+  </ul>
+
+  <h2>Explore the implementation</h2>
+  <p>The addon is being developed on a dedicated feature branch so it can be reviewed and tested independently. It has not been merged into production as part of this work.</p>
+  <div class="links">
+    <a class="button" href="https://github.com/3bdalla3adil/addons/tree/feat/aged-installment-reports">View addon branch ↗</a>
+    <a class="button" href="https://github.com/3bdalla3adil/addons/actions">View GitHub Actions ↗</a>
+    <a class="button" href="../blog.html">More articles ↗</a>
+    <a class="button" href="../index.html">Back to portfolio ↗</a>
+  </div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · ERP engineering, software development and automation.</div></footer>
+</body>
+</html>
