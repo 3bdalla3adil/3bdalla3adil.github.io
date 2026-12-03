@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--max:940px}
+    :root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--accent2:#8b7cff;--max:940px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.10),transparent 28%),var(--bg);color:var(--text);font:16px/1.8 Inter,system-ui,sans-serif}
     a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
     nav{border-bottom:1px solid var(--line);background:rgba(7,17,31,.88)}nav .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -33,12 +33,12 @@
     .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-flex;padding:10px 15px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.08);font-weight:700}
     .status{padding:19px;margin:22px 0}.status p{margin:7px 0 0}.small{font-size:.9rem;color:var(--muted)}
     footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.85rem}
-    @media(max-width:620px){header.hero{padding:52px 0 32px}.grid{grid-template-columns:1fr}.navlinks{gap:11px;font-size:.82rem}.hero-card{padding:19px}h2{font-size:1.52rem}.sprint{padding:17px}}
+    @media(max-width:700px){.nav-container{width:calc(100% - 26px)}nav .inner{min-height:68px;flex-wrap:wrap;padding:10px 0}.navlinks{order:3;width:100%;overflow-x:auto;gap:17px;padding:2px 0 6px;white-space:nowrap;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{font-size:.82rem}}\n    @media(max-width:620px){header.hero{padding:52px 0 32px}.grid{grid-template-columns:1fr}.hero-card{padding:19px}h2{font-size:1.52rem}.sprint{padding:17px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a><a href="https://github.com/enzupiechaczek/eartech-internship-2026">CourseHub repository</a></div></div></nav>
+<nav><div class="nav-container inner"><a class="brand" href="../index.html" aria-label="Abdulla Bashir home"><img src="../assets/logo.svg" alt="" width="42" height="42"><span>Abdulla<span>.</span></span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../index.html#case-studies">Case studies</a><a href="../blog.html">All articles</a><a href="https://github.com/enzupiechaczek/eartech-internship-2026" target="_blank" rel="noopener noreferrer">CourseHub repository ↗</a></div></div></nav>
 <header class="hero wrap">
   <div class="eyebrow">Software engineering · Django · Scrum · Team collaboration</div>
   <h1>Building CourseHub with Scrum: A Four-Sprint Engineering Journey</h1>
