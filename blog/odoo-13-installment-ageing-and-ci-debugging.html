@@ -60,6 +60,43 @@
   <p>That avoids inventing a second installment schedule in a custom model. The reporting extension reads the posted journal items, filters them by company, partner, account type and report date, then classifies each remaining amount using its maturity date.</p>
   <div class="callout"><p><strong>Implementation principle:</strong> do not reconstruct accounting schedules when the ERP has already generated the authoritative journal entries. Extend the reporting calculation around those entries.</p></div>
 
+
+  <h2>Payment-term setup and a real installment example</h2>
+  <p>The installment schedule is configured with Odoo's standard Accounting payment terms. Each term line defines a percentage or fixed amount and a due-date computation. For a three-part percentage schedule, the example uses 33.33%, 33.33% and 33.34%, totalling 100%. The actual maturity dates must be verified on the posted invoice because Odoo applies the selected due-date rules, including any day-of-month or end-of-month setting.</p>
+  <p>For local invoice <code>INV/2026/0323</code>, Odoo generated these three receivable journal items:</p>
+  <pre>Due date       Receivable amount
+06/12/2026     1,382,261.76 SDG
+05/01/2027     1,382,261.76 SDG
+28/02/2027     1,382,676.48 SDG
+--------------------------------
+Total          4,147,200.00 SDG</pre>
+  <p>This validates the payment-term-to-accounting workflow: the report has three actual receivable lines, each with its own maturity date and amount. The report should use these generated journal items rather than reconstructing due dates from the invoice date.</p>
+
+  <h2>How one invoice appears partly overdue and partly not due</h2>
+  <p>In the local report output dated <strong>06/12/2026</strong>, all three installment lines appeared under Not Due. That is expected for this snapshot because the first installment is due on the report date itself, while the other two are due later.</p>
+  <table style="width:100%;border-collapse:collapse;margin:18px 0;color:#c1cfe0">
+    <thead><tr><th style="text-align:left;border-bottom:1px solid var(--line);padding:9px">Bucket on 06/12/2026</th><th style="text-align:right;border-bottom:1px solid var(--line);padding:9px">Amount</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:9px">Not Due</td><td style="text-align:right;padding:9px">4,147,200.00 SDG</td></tr>
+      <tr><td style="padding:9px">Overdue</td><td style="text-align:right;padding:9px">0.00 SDG</td></tr>
+      <tr><td style="padding:9px;font-weight:700">Total outstanding</td><td style="text-align:right;padding:9px;font-weight:700">4,147,200.00 SDG</td></tr>
+    </tbody>
+  </table>
+  <p>For the next day's snapshot, <strong>07/12/2026</strong>, the expected split is:</p>
+  <table style="width:100%;border-collapse:collapse;margin:18px 0;color:#c1cfe0">
+    <thead><tr><th style="text-align:left;border-bottom:1px solid var(--line);padding:9px">Bucket on 07/12/2026</th><th style="text-align:right;border-bottom:1px solid var(--line);padding:9px">Expected amount</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:9px">Not Due</td><td style="text-align:right;padding:9px">2,764,938.24 SDG</td></tr>
+      <tr><td style="padding:9px">0–30 Days overdue</td><td style="text-align:right;padding:9px">1,382,261.76 SDG</td></tr>
+      <tr><td style="padding:9px;font-weight:700">Total outstanding</td><td style="text-align:right;padding:9px;font-weight:700">4,147,200.00 SDG</td></tr>
+    </tbody>
+  </table>
+  <p>This is the core acceptance scenario: one invoice can have both overdue and not-due balances. Each installment is classified independently by its maturity date and remaining balance. A partial payment reconciled against the first installment must reduce only that installment's outstanding balance.</p>
+  <p>The same report output included separate miscellaneous receivable entries of 0.48 SDG, 120,000.00 SDG and −120,000.48 SDG, which net to zero. These are separate accounting entries, not additional installments of <code>INV/2026/0323</code>, and should be assessed using their own reconciliation and maturity details.</p>
+
+  <h2>Local database upgrade issue</h2>
+  <p>During local validation, Odoo initially failed because the database did not yet contain the custom column <code>account_move.commission_sale_order_id</code>. The related custom shipping/XLSX addon and the ageing report module were upgraded, which synchronized the local database schema and resolved the error. This was a local module-upgrade issue rather than a defect in the ageing calculation.</p>
+
   <h2>Historical balances and partial reconciliation</h2>
   <p>Ageing is a point-in-time report. A payment reconciled after the report date must not rewrite the balance that the report would have shown in the past.</p>
   <p>The shared calculation service therefore starts from the move line's company-currency balance and applies partial reconciliations only when their <code>max_date</code> is on or before the requested as-of date. It also converts amounts using the report date context when a target currency is requested.</p>
@@ -105,9 +142,9 @@ assert sum(receivable_lines.mapped('balance')) == 30000</pre>
   <h3>Challenge 3 — verify the test stage, not just the setup</h3>
   <p>Once the container setup and checkout passed, the workflow finally reached the Odoo test command. That is a meaningful milestone, but it is not the same as a green test suite. A successful database health check or checkout step cannot be reported as proof that the module tests passed.</p>
   <div class="status">
-    <strong>Verification status at publication</strong>
-    <p>The latest observed run had successfully initialized the containers and completed checkout, then entered the Odoo test step. A final successful workflow conclusion had not yet been confirmed. The test suite is therefore documented as in progress—not as passed.</p>
-    <p><a href="https://github.com/3bdalla3adil/addons/actions">Open the repository's GitHub Actions runs</a> for the latest status.</p>
+    <strong>Verification status — December 6, 2026</strong>
+    <p>The Odoo 13 workflow completed successfully on the feature branch head, with all four module test groups passing. See <a href="https://github.com/3bdalla3adil/addons/actions/runs/47619147999">GitHub Actions run #47619147999</a>.</p>
+    <p><a href="https://github.com/3bdalla3adil/addons/pull/9">Pull request #9 — Add aged installment reports</a> was merged on December 6, 2026 into <code>feat/collection-report-actual-manual-collections</code>. This was a feature-branch integration, not a production deployment.</p>
   </div>
 
   <h2>Scope boundaries matter</h2>
@@ -123,7 +160,7 @@ assert sum(receivable_lines.mapped('balance')) == 30000</pre>
   </ul>
 
   <h2>Explore the implementation</h2>
-  <p>The addon is being developed on a dedicated feature branch so it can be reviewed and tested independently. It has not been merged into production as part of this work.</p>
+  <p>The addon was integrated through PR #9 into the collection-report feature branch after the Odoo 13 CI workflow passed. This feature-branch merge should not be confused with a production release.</p>
   <div class="links">
     <a class="button" href="https://github.com/3bdalla3adil/addons/tree/feat/aged-installment-reports">View addon branch ↗</a>
     <a class="button" href="https://github.com/3bdalla3adil/addons/actions">View GitHub Actions ↗</a>
