@@ -17,3 +17,6 @@ pre{overflow:auto;padding:18px;border:1px solid var(--line);border-radius:14px;b
 @media(max-width:640px){header.hero{padding:52px 0 32px}.navlinks{gap:10px}.grid{grid-template-columns:1fr}h2{margin-top:36px}}
 
 html[dir="rtl"] ul,html[dir="rtl"] ol{padding-left:0;padding-right:24px}html[dir="rtl"] .callout{border-left:0;border-right:3px solid var(--accent);border-radius:14px 0 0 14px}
+
+.author-box{margin-top:54px;padding:26px;border:1px solid rgba(100,216,255,.24);border-radius:18px;background:linear-gradient(135deg,rgba(19,44,69,.82),rgba(11,23,40,.92))}
+.author-box h2{margin:0 0 14px}.author-box p{max-width:720px}.author-box .links{margin-bottom:0}
