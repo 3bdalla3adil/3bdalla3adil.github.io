@@ -5,6 +5,8 @@ on:
     branches: [master]
     paths:
       - 'index.html'
+      - 'css/homepage.css'
+      - 'js/homepage.js'
       - 'data/**'
       - '.pages.yml'
       - 'scripts/validate-portfolio.mjs'
