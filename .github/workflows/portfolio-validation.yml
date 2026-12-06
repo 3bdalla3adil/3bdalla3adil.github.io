@@ -8,8 +8,6 @@ on:
       - 'css/homepage.css'
       - 'js/homepage.js'
       - 'js/homepage-interactions.js'
-      - 'css/homepage.css'
-      - 'js/homepage.js'
       - 'data/**'
       - '.pages.yml'
       - 'scripts/validate-portfolio.mjs'
