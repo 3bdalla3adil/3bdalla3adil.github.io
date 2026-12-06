@@ -19,7 +19,33 @@
     .header{border-bottom:2px solid var(--teal);padding-bottom:10px;margin-bottom:15px}.header h1{font-size:17px;margin:0;color:var(--ink);text-transform:uppercase;letter-spacing:.025em}.header .role{margin:4px 0 0;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
     .section{margin-bottom:15px}.section-title{color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:4px}.summary{font-size:11px;color:#435252;margin:0}.job{margin:0 0 10px;padding-left:10px;border-left:2px solid #b8d9d6;break-inside:avoid}.job:last-child{margin-bottom:0}.job-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.job-title{font-size:11.5px;font-weight:800;color:var(--ink)}.date{font-size:9px;color:var(--muted);font-weight:700;white-space:nowrap}.company{font-size:10px;color:var(--teal);font-weight:700;margin:1px 0 3px}.job ul,.project-list{margin:3px 0 0;padding-left:15px}.job li,.project-list li{font-size:10.5px;line-height:1.35;margin:2px 0;color:#445252}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.edu{font-size:11px}.edu strong{display:block;color:var(--ink)}.footer-note{font-size:8px;color:#809090;margin-top:12px}
     @media(max-width:800px){.resume{grid-template-columns:1fr;margin:10px auto}.sidebar{padding:24px}.main{padding:26px 24px}.job-head{display:block}.date{display:block;margin-top:2px}.grid{grid-template-columns:1fr}.toolbar{margin-top:10px}}
-    @media print{@page{size:A4;margin:7mm}body{background:#fff;font-size:9pt;line-height:1.32;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none}.resume{width:100%;margin:0;box-shadow:none;grid-template-columns:225px 1fr;align-items:start}.sidebar{padding:16px 14px}.main{padding:17px 19px 18px}.name{font-size:22px}.target{margin:5px 0 13px;font-size:8px}.side-section{margin-top:12px}.side-title,.section-title{font-size:9px;margin-bottom:5px}.side-section p,.side-section li{font-size:8.5px;margin:2px 0}.pill{font-size:7.5px;padding:2px 4px;margin:1px}.header{padding-bottom:7px;margin-bottom:10px}.header h1{font-size:14px}.header .role{font-size:8px}.section{margin-bottom:10px}.section-title{padding-bottom:3px}.summary{font-size:8.7px;line-height:1.35}.job{margin-bottom:7px;padding-left:7px}.job-title{font-size:9.3px}.date{font-size:7.8px}.company{font-size:8.2px;margin:1px 0 2px}.job ul,.project-list{margin-top:2px;padding-left:13px}.job li,.project-list li{font-size:8.4px;line-height:1.28;margin:1px 0}.grid{gap:10px}.footer-note{font-size:7px;margin-top:8px}.job{break-inside:avoid}.section{break-inside:auto}a{text-decoration:none}}
+    @media print{
+      @page{size:A4;margin:10mm}
+      body{background:#fff;font-size:9pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .toolbar,.sidebar{display:none!important}
+      .resume{display:block;width:100%;margin:0;box-shadow:none}
+      .main{padding:0}
+      .header{padding-bottom:8px;margin-bottom:10px}
+      .header h1{font-size:19pt;letter-spacing:.02em}
+      .header .role{font-size:8.5pt;margin-top:3px}
+      .print-details{display:grid!important;grid-template-columns:1.1fr 1.5fr;gap:5px 18px;border-bottom:1px solid var(--line);padding:0 0 8px;margin-bottom:10px}
+      .print-details p{font-size:8pt;line-height:1.3;margin:1px 0}
+      .print-details h2{font-size:8pt;color:var(--teal);margin:0 0 3px;text-transform:uppercase;letter-spacing:.08em}
+      .section{margin-bottom:10px}
+      .section-title{font-size:9pt;padding-bottom:3px;margin-bottom:5px}
+      .summary{font-size:8.8pt;line-height:1.38}
+      .job{margin-bottom:8px;padding-left:8px;break-inside:avoid}
+      .job-head{gap:8px}
+      .job-title{font-size:9pt}
+      .date{font-size:8pt}
+      .company{font-size:8pt;margin:1px 0 2px}
+      .job ul,.project-list{margin:2px 0 0;padding-left:14px}
+      .job li,.project-list li{font-size:8.3pt;line-height:1.28;margin:1px 0}
+      .grid{gap:12px}
+      .footer-note{font-size:7pt;margin-top:7px}
+      .section,.job{orphans:3;widows:3}
+      a{text-decoration:none}
+    }
   </style>
 </head>
 <body>
@@ -45,19 +71,20 @@
     <section class="side-section"><h2 class="side-title">Selected Learning &amp; Certifications</h2><ul><li>Introduction to Linux — The Linux Foundation</li><li>Introduction to Kubernetes — The Linux Foundation</li><li>Kubernetes Cloud Native Essentials — The Linux Foundation</li><li>AWS Cloud Technical Essentials / Architecting on AWS</li><li>Cybersecurity Foundations and Network Security — ISC2 learning</li><li>Backend Development — Meta</li><li>Python &amp; Flask</li><li>Linux and DevOps learning paths</li></ul></section>
   </aside>
   <section class="main">
-    <header class="header"><h1>Professional Experience &amp; Technical Impact</h1><div class="role">Odoo ERP • Python Backend • Systems Integration • Automation</div></header>
+    <header class="header"><h1>Abdulla Bashir</h1><div class="role">Odoo ERP Developer • Python Backend Engineer • Systems Integration</div></header>
+    <section class="print-details" style="display:none">
+      <div><h2>Contact</h2><p>Sudan • Open to regional and remote opportunities</p><p>+249 1146 48721 • 3bdalla995@gmail.com</p><p>linkedin.com/in/abdulla-bashir-2a4311169 • github.com/3bdalla3adil</p><p>3bdalla3adil.github.io</p></div>
+      <div><h2>Technical Skills</h2><p><strong>ERP:</strong> Odoo 13–19, ORM, OWL, XML/QWeb, POS, finance and inventory</p><p><strong>Backend:</strong> Python, Django, Flask, JavaScript, REST APIs, OAuth2</p><p><strong>Data &amp; DevOps:</strong> PostgreSQL, MySQL, Docker, Linux, Nginx, Kubernetes, CI/CD, AWS, Azure DevOps</p><p><strong>Mobile:</strong> Flutter, Firebase</p></div>
+      <div><h2>Education &amp; Languages</h2><p>BSc, Mathematical Sciences &amp; Computer Sciences — University of Khartoum, Dec 2021</p><p>Arabic — Native • English — Intermediate (spoken and written)</p></div>
+      <div><h2>Selected Training</h2><p>Linux Foundation: Linux and Kubernetes • AWS Cloud Technical Essentials / Architecting on AWS • ISC2 Cybersecurity Foundations and Network Security • Meta Backend Development • Python &amp; Flask</p></div>
+    </section>
     <section class="section"><h2 class="section-title">Professional Profile</h2><p class="summary">Odoo ERP Developer and Python Backend Engineer with 5+ years of experience in software development, ERP customization, business application implementation and systems integration. Experienced with Odoo Community and Enterprise (versions 13–19), custom module development, workflow automation, REST API integrations, PostgreSQL and Linux/Docker deployments. Combines technical delivery with business-process understanding across ERP, property management, healthcare, finance reporting and HR integrations.</p></section>
-    <section class="section"><h2 class="section-title">Selected Achievements</h2><ul class="project-list">
-      <li><strong>Property management digital transformation:</strong> Built a property platform from the ground up for long-term use, covering properties, unit categorization, contracts, tenant maintenance, PDC cheques, multi-company operations and audit logging.</li>
-      <li><strong>Measurable cost reduction:</strong> Delivered attendance and leave-request integration addressing a recurring issue estimated to cost approximately <strong>SAR 4,000 per month</strong>.</li>
-      <li><strong>Saudi HR integration:</strong> Built a B2B API integration to exchange employee attendance and worked-hours data with Saudi Ministry of Human Resources services.</li>
-      <li><strong>Infrastructure consolidation:</strong> Operated nine Linux/Odoo server instances on one machine using Docker, reverse proxying, subdomains and deployment tools.</li>
-      <li><strong>Odoo modernization:</strong> Completed an Odoo Community v13→v19 upgrade and contributed to a client v15→v17 upgrade, alongside custom modules, OWL interfaces, reporting and production support.</li>
-      <li><strong>Cybersecurity-oriented tool:</strong> Ported a Go information-gathering utility to Python and developed Django REST functionality for cleaned and translated Arabic keyword processing.</li>
-      <li><strong>Healthcare platforms:</strong> Developed healthcare workflows across Odoo and Flutter/Firebase projects, including Ekram Medical, Badria Dermatology, MediBook and ClinicFlow.</li>
-      <li><strong>Offline Islamic mobile app:</strong> Extended a prayer-time application with bundled Qur’an content, prayer calculations, Athan reminders, Qibla compass and Hijri calendar features; contributed automated build and test workflows.</li>
-      <li><strong>AI solution architecture:</strong> Designed an Agentic RAG architecture using Azure Functions, Blob Storage, Document Intelligence, Azure OpenAI, AI Search, Cosmos DB, Next.js and CI/CD, including Arabic/English document processing and hybrid retrieval.</li>
-      <li><strong>Business automation:</strong> Delivered Odoo POS, payroll, finance, contract invoicing, inventory, API and PostgreSQL-backed workflow solutions.</li>
+    <section class="section"><h2 class="section-title">Career Highlights</h2><ul class="project-list">
+      <li><strong>ERP modernization:</strong> Contributed to Odoo Community v13→v19 and client v15→v17 upgrades, including custom modules, OWL interfaces, reporting and production troubleshooting.</li>
+      <li><strong>Business impact:</strong> Delivered an HR/leave automation solution addressing a recurring issue estimated at approximately SAR 4,000 per month.</li>
+      <li><strong>Property management:</strong> Built a multi-company platform for properties, units, rental contracts, tenant maintenance, PDC workflows and audit logging.</li>
+      <li><strong>Infrastructure:</strong> Operated nine Linux/Odoo server instances on one machine using Docker, reverse proxying and subdomains.</li>
+      <li><strong>Integration &amp; innovation:</strong> Delivered Saudi HR API integration, Arabic-language Python/Django tooling and an Azure-based bilingual document-retrieval architecture.</li>
     </ul></section>
     <section class="section"><h2 class="section-title">Professional Experience</h2>
       <article class="job"><div class="job-head"><div class="job-title">Senior Odoo Developer &amp; Mobile Developer — Salmawit International Pharmaceutical Company</div><div class="date">1 Nov 2026 – Present</div></div><div class="company">Odoo ERP • Migration • Accounting &amp; Sales Reporting</div><ul>
@@ -111,29 +138,18 @@
         <li>Supported Odoo technical tasks and investigated application issues to help maintain business continuity.</li>
       </ul></article>
     </section>
-    <div class="grid">
-      <section class="section"><h2 class="section-title">Selected Projects</h2><ul class="project-list">
-        <li><strong>Property Management:</strong> Properties, units, contracts, maintenance, PDCs, audit logs and multi-company operation.</li>
-        <li><strong>Odoo POS Arabic Printer:</strong> Odoo POS + Python local bridge for Arabic/English 80mm thermal receipt printing.</li>
-        <li><strong>Ekram Medical:</strong> Odoo 18 medical-center system with reception, appointments, consultations, laboratory and role-based workflows.</li>
-        <li><strong>MediBook / ClinicFlow:</strong> Arabic-first Flutter/web healthcare scheduling, patient and appointment workflows.</li>
-        <li><strong>Salawat / Prayer Times:</strong> Offline Qur’an, prayer times, Athan alerts, Qibla and Hijri calendar.</li>
-        <li><strong>Cybersecurity Information Tool:</strong> Python/Django REST API with Arabic keyword processing.</li>
-        <li><strong>Odoo Upgrade Engagements:</strong> Multi-version migrations, module adaptation and operational validation.</li>
-        <li><strong>Agentic RAG:</strong> Azure-based bilingual document understanding and retrieval architecture.</li>
-        <li><strong>Petro Integration API:</strong> Odoo fuel sales and tank-measurement workflows.</li>
-      </ul></section>
-      <section class="section"><h2 class="section-title">Engineering Focus</h2><ul class="project-list">
-        <li>Odoo ORM, custom modules, OWL, XML/QWeb, POS, payroll, finance and inventory workflows.</li>
-        <li>Python services, Django/Flask, REST APIs, OAuth2 and system integration.</li>
-        <li>PostgreSQL/MySQL, SQL troubleshooting, data integrity and reporting.</li>
-        <li>Docker, Linux, Nginx, Portainer, Kubernetes fundamentals and CI/CD.</li>
-        <li>Flutter/mobile development, offline-first data and GitHub Actions workflows.</li>
-        <li>Security-conscious access control, secrets handling and application reliability.</li>
-      </ul></section>
-    </div>
-    <section class="section"><h2 class="section-title">Volunteer Experience</h2><p class="summary"><strong>Red Crescent Qatar — Fruitful Giving</strong> | Mar 2025 – Apr 2025 — Supported logistics by categorizing and packing donated clothing into age-based containers. Also participates in AI and cybersecurity learning communities.</p></section>
-    <p class="footer-note">This resume summarizes employment, contract and project-based experience. Some engagements overlapped; dates and engagement labels are shown where known. Project descriptions avoid confidential client information.</p>
+    <section class="section projects-section"><h2 class="section-title">Selected Projects</h2><ul class="project-list">
+      <li><strong>Property Management:</strong> Multi-company property, unit, rental contract, maintenance and PDC workflows.</li>
+      <li><strong>Odoo POS Arabic Printing:</strong> Python bridge for Arabic/English thermal kitchen receipts.</li>
+      <li><strong>Ekram Medical:</strong> Odoo 18 reception, appointments, consultations, laboratory and role-based workflows.</li>
+      <li><strong>MediBook / ClinicFlow:</strong> Flutter/Firebase healthcare booking and clinic operations.</li>
+      <li><strong>Prayer Times App:</strong> Offline Qur’an, prayer times, Athan alerts, Qibla and Hijri calendar.</li>
+      <li><strong>Agentic RAG:</strong> Azure-based bilingual document processing and retrieval architecture.</li>
+      <li><strong>Petro Integration API:</strong> Odoo fuel sales and tank-measurement workflows.</li>
+    </ul></section>
+    <section class="section"><h2 class="section-title">Technical Expertise</h2><p class="summary"><strong>ERP:</strong> Odoo ORM, custom modules, OWL, XML/QWeb, POS, payroll, finance and inventory. <strong>Backend:</strong> Python, Django/Flask, REST APIs and OAuth2. <strong>Data:</strong> PostgreSQL/MySQL, SQL troubleshooting and reporting. <strong>Infrastructure:</strong> Docker, Linux, Nginx, Portainer, Kubernetes fundamentals and CI/CD. <strong>Mobile:</strong> Flutter, Firebase and offline-first applications.</p></section>
+    <section class="section"><h2 class="section-title">Additional Experience</h2><p class="summary"><strong>Red Crescent Qatar — Fruitful Giving</strong> | Mar 2025 – Apr 2025 — Supported donation sorting and logistics. Also participates in AI and cybersecurity learning communities.</p></section>
+    <p class="footer-note">Employment, freelance and project engagements are identified by their respective labels. Some engagements overlapped. Project descriptions exclude confidential client information.</p>
   </section>
 </main>
 </body>
