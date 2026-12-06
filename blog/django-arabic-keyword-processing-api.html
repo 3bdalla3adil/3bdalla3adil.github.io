@@ -1,43 +1,12 @@
 <!doctype html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="A Django REST API and Python utilities for Arabic text cleanup, character shaping, keyword storage and dictionary-backed translation lookup.">
-  <meta property="og:title" content="Arabic Keyword Processing with Python and Django REST — Abdulla Bashir">
-  <meta property="og:description" content="A Django REST API and Python utilities for Arabic text cleanup, character shaping, keyword storage and dictionary-backed translation lookup.">
-  <meta property="og:type" content="article">
-  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/django-arabic-keyword-processing-api.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="legacy-articles.css">
-  <title>Arabic Keyword Processing with Python and Django REST | Abdulla Bashir</title>
-</head>
-<body>
-<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a></div></div></nav>
-<header class="hero"><div class="wrap">
-  <div class="eyebrow">Engineering journal · Project archive</div>
-  <h1>Arabic Keyword Processing with Python and Django REST</h1>
-  <p class="lead">A Django REST API and Python utilities for Arabic text cleanup, character shaping, keyword storage and dictionary-backed translation lookup.</p>
-  <div class="meta"><span>June 20, 2022</span><span class="tag">Python</span><span class="tag">Django REST</span><span class="tag">Arabic NLP</span><span class="tag">API</span></div>
-  <div class="hero-card"><strong>Project context</strong><p>A retrospective based on the implementation files and project notes available in the linked repositories. Technical scope and limitations are stated explicitly where the preserved source is incomplete.</p></div>
-</div></header>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="A Django REST API project exploring Arabic text normalization and dictionary-assisted keyword lookup."><meta property="og:title" content="Arabic Keyword Processing with Django REST — Abdulla Bashir"><meta property="og:description" content="A Django REST API project exploring Arabic text normalization and dictionary-assisted keyword lookup."><meta property="og:type" content="article"><link rel="canonical" href="https://3bdalla3adil.github.io/blog/django-arabic-keyword-processing-api.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="legacy-articles.css"><title>Arabic Keyword Processing with Django REST | Abdulla Bashir</title></head>
+<body><nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a></div></div></nav>
+<header class="hero"><div class="wrap"><div class="eyebrow">Engineering journal</div><h1>Arabic Keyword Processing with Django REST</h1><p class="lead">A small API project focused on preparing Arabic text and looking up keyword translations.</p><div class="meta"><span>June 20, 2022</span><span class="tag">Django</span><span class="tag">NLP</span><span class="tag">Arabic</span></div></div></header>
 <main><article class="wrap content">
-
-<p>This project combines a Django REST API with a set of Python utilities for working with Arabic text. Its original goal was to accept a keyword, obtain an English–Arabic dictionary result and expose the stored keyword and translation through JSON endpoints.</p>
-<h2>Text-processing utilities</h2>
-<p>The code includes Arabic-aware helpers rather than treating every string as plain text. The utility functions cover:</p>
-<ul><li>Removing Arabic vowel marks (tashkeel).</li><li>Removing tatweel characters.</li><li>Counting text length without tashkeel.</li><li>Filtering text to Arabic alphabet characters.</li><li>Mapping Arabic characters to their contextual glyph forms.</li><li>Reversing strings while preserving the project’s intended right-to-left text handling.</li></ul>
-<h2>Dictionary lookup and API flow</h2>
-<p>The project includes a command-line lookup script that requests an English–Arabic entry from Bab.la and parses the returned HTML with BeautifulSoup. The Django model calls that helper when saving a keyword, stores the returned translation, and exposes the records through Django REST Framework.</p>
-<div class="grid"><div class="tile"><b>Backend</b><span>Python · Django · Django REST Framework</span></div><div class="tile"><b>Data model</b><span>Keyword text and translated keyword fields</span></div><div class="tile"><b>API</b><span>List/create and retrieve/update/delete endpoints</span></div><div class="tile"><b>Lookup dependencies</b><span>BeautifulSoup · urllib · lxml</span></div></div>
-<p>The API exposes a collection endpoint at <code>/apis/v1/</code> and a detail endpoint at <code>/apis/v1/&lt;id&gt;/</code>. The serializer returns the keyword identifier, source text and translation field.</p>
-<h2>What I learned</h2>
-<ul><li>Arabic text processing needs explicit handling for diacritics, tatweel and contextual character forms.</li><li>Keep normalization helpers separate from API serialization and persistence so each responsibility can be tested independently.</li><li>Third-party HTML scraping is fragile: page markup and availability can change without notice.</li></ul>
-<div class="callout"><p><strong>Production-hardening note:</strong> the historical implementation invokes the dictionary helper as a subprocess during model save and depends on a third-party HTML page. Before production use, I would replace shell-based invocation with a safe Python service function, add request timeouts and error handling, cache lookup results, validate input, and keep secrets and debug settings outside source control.</p></div>
+<p>This project explored a lightweight API for processing Arabic keywords. It combined text-normalization helpers with dictionary-assisted lookup to support a simple translation-oriented workflow.</p>
+<h2>Why normalization matters</h2><p>Arabic text can represent similar words in different written forms. Normalization helps reduce some of those differences before searching, making keyword matching more consistent.</p>
+<h2>High-level workflow</h2><div class="grid"><div class="tile"><b>Receive text</b><span>Accept a keyword or short text through the API.</span></div><div class="tile"><b>Normalize</b><span>Apply text-processing steps to make lookup more consistent.</span></div><div class="tile"><b>Look up</b><span>Search a dictionary source for a corresponding translation.</span></div><div class="tile"><b>Return results</b><span>Provide the result in a structured API response.</span></div></div>
+<div class="callout"><p><strong>Key takeaway:</strong> language-aware preprocessing can improve the usefulness of search and lookup features, especially when text has multiple common written forms.</p></div>
+<p>This is a historical project summary, not a claim of comprehensive Arabic language understanding. A production service would need clear language coverage, source attribution, validation and handling for missing or ambiguous translations.</p>
 <div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a><a class="button" href="https://github.com/3bdalla3adil/DjangoArabicTranslation_API">View source ↗</a></div>
-</article></main>
-<footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
-</body></html>
+</article></main><footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer></body></html>
