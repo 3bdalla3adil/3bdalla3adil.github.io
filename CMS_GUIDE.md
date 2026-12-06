@@ -33,3 +33,14 @@ The public website remains static; there is no e-commerce, database, or server-s
 - Verify the website is publicly accessible after merging.
 - Check mobile navigation, project images, PDF resume download, and English/Arabic switching.
 - Keep project descriptions free of client-confidential details.
+## Homepage code structure
+
+The homepage keeps its content, presentation and behavior in separate files:
+
+- `index.html` contains the page structure, metadata, navigation, section placeholders and accessible controls. Keep large CSS and JavaScript blocks out of this file.
+- `css/homepage.css` contains homepage-specific styling and responsive layouts.
+- `js/homepage.js` loads and renders CMS-managed projects, case studies and site settings.
+- `js/homepage-interactions.js` handles the homepage showcase interactions, certificate viewer, client carousel and picture puzzle.
+- `data/portfolio-projects.json`, `data/case-studies.json` and `data/site-settings.json` remain the editable content sources managed through Pages CMS.
+
+For routine content updates, use Pages CMS rather than editing HTML or JavaScript. Change the code files only when changing page structure, visual design or behavior. The portfolio validation workflow checks the homepage asset references and JavaScript syntax on pull requests and pushes to `master`.
