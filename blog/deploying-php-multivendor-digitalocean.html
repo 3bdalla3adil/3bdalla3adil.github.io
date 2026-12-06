@@ -1,44 +1,21 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="A practical deployment story covering an Efood multivendor website on Ubuntu 20.04, PHP 7, MySQL, Nginx reverse proxying and Docker-based infrastructure.">
-  <meta property="og:title" content="Deploying a PHP Multivendor Platform on DigitalOcean — Abdulla Bashir">
-  <meta property="og:description" content="A practical deployment story covering an Efood multivendor website on Ubuntu 20.04, PHP 7, MySQL, Nginx reverse proxying and Docker-based infrastructure.">
-  <meta property="og:type" content="article">
-  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/deploying-php-multivendor-digitalocean.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="legacy-articles.css">
-  <title>Deploying a PHP Multivendor Platform on DigitalOcean | Abdulla Bashir</title>
-</head>
-<body>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<meta name="description" content="A practical overview of deploying a PHP multivendor website with a cloud server, database and reverse-proxy setup.">
+<meta property="og:title" content="Deploying a PHP Multivendor Website — Abdulla Bashir"><meta property="og:description" content="A practical overview of deploying a PHP multivendor website with a cloud server, database and reverse-proxy setup."><meta property="og:type" content="article">
+<link rel="canonical" href="https://3bdalla3adil.github.io/blog/deploying-php-multivendor-digitalocean.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="legacy-articles.css"><title>Deploying a PHP Multivendor Website | Abdulla Bashir</title>
+</head><body>
 <nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a></div></div></nav>
-<header class="hero"><div class="wrap">
-  <div class="eyebrow">Engineering journal · Project archive</div>
-  <h1>Deploying a PHP Multivendor Platform on DigitalOcean</h1>
-  <p class="lead">A practical deployment story covering an Efood multivendor website on Ubuntu 20.04, PHP 7, MySQL, Nginx reverse proxying and Docker-based infrastructure.</p>
-  <div class="meta"><span>January 27, 2023</span><span class="tag">Deployment</span><span class="tag">DigitalOcean</span><span class="tag">PHP</span><span class="tag">Nginx</span></div>
-  <div class="hero-card"><strong>Project context</strong><p>A retrospective based on the implementation files and project notes available in the linked repositories. Technical scope and limitations are stated explicitly where the preserved source is incomplete.</p></div>
-</div></header>
+<header class="hero"><div class="wrap"><div class="eyebrow">Engineering journal</div><h1>Deploying a PHP Multivendor Website</h1><p class="lead">A look at the infrastructure work behind hosting a multivendor web application.</p><div class="meta"><span>January 27, 2023</span><span class="tag">Deployment</span><span class="tag">PHP</span><span class="tag">Cloud</span></div></div></header>
 <main><article class="wrap content">
-
-<p>The original note was titled “Deploy PHP Script in 15 min!”. The project record in this portfolio describes a broader deployment: setting up the Efood multivendor website on a DigitalOcean droplet, with the supporting web stack and network configuration. This article updates the title and explains the work at the level supported by the project record.</p>
-<h2>What was deployed</h2>
-<p>The target was an Efood multivendor website. The environment used Ubuntu 20.04 LTS, PHP 7 and MySQL, with a domain and subdomain configuration for the application. Nginx was configured as a reverse proxy, and Docker was used for the Nginx reverse-proxy container configuration.</p>
-<div class="grid"><div class="tile"><b>Compute</b><span>DigitalOcean droplet · Ubuntu 20.04 LTS</span></div><div class="tile"><b>Application stack</b><span>PHP 7 · MySQL</span></div><div class="tile"><b>Traffic routing</b><span>Domain/subdomain configuration · Nginx reverse proxy</span></div><div class="tile"><b>Infrastructure</b><span>Docker configuration for the reverse proxy</span></div></div>
-<h2>Deployment workflow</h2>
-<ol><li><strong>Prepare the server.</strong> Provision the DigitalOcean host and access it securely over SSH.</li><li><strong>Configure the application environment.</strong> Prepare the Ubuntu host for the PHP application and MySQL database.</li><li><strong>Connect the domain.</strong> Configure the domain and subdomains used by the deployment.</li><li><strong>Route web traffic.</strong> Set up Nginx as the reverse proxy and containerize the proxy configuration with Docker.</li><li><strong>Verify the deployment.</strong> Check that the domain resolves, the web server routes requests correctly and the application can reach its database.</li></ol>
-<div class="callout"><p><strong>Why the infrastructure matters:</strong> deploying a PHP application is not just copying files to a server. DNS, application runtime, database connectivity and reverse-proxy routing all need to work together.</p></div>
-<h2>A related infrastructure task</h2>
-<p>The project history also records installing and configuring a SoftEther VPN server. That was a separate infrastructure deliverable; it is not presented here as a component required by the Efood application.</p>
-<h2>What I took away</h2>
-<ul><li>Keep application hosting, database configuration and reverse-proxy routing as clearly separated responsibilities.</li><li>Use SSH for controlled remote administration and verify each infrastructure layer independently.</li><li>Document domain, subdomain and proxy configuration so the deployment can be understood and maintained later.</li></ul>
-<div class="status"><p><strong>Scope note:</strong> The original project record confirms the stack and deployment components above. It does not preserve a complete runbook, exact server size, DNS provider, TLS configuration or measured deployment time, so those details are intentionally not claimed.</p></div>
+<p>This project involved deploying an Efood multivendor website to a cloud-hosted Linux server. The work covered preparing the application environment, connecting the database, configuring web traffic routing and organizing the reverse-proxy layer.</p>
+<h2>What the deployment involved</h2>
+<div class="grid"><div class="tile"><b>Hosting</b><span>Cloud virtual server running Linux</span></div><div class="tile"><b>Application</b><span>PHP-based web application</span></div><div class="tile"><b>Data</b><span>MySQL database</span></div><div class="tile"><b>Networking</b><span>Domain routing and Nginx reverse proxy</span></div><div class="tile"><b>Infrastructure</b><span>Docker-based proxy configuration</span></div></div>
+<h2>Deployment approach</h2>
+<ol><li><strong>Prepare the host.</strong> Set up the server and establish secure administrative access.</li><li><strong>Configure the application stack.</strong> Prepare the runtime and database required by the website.</li><li><strong>Connect the domain.</strong> Point the application domain to the hosting environment.</li><li><strong>Route incoming traffic.</strong> Configure Nginx to direct requests to the application.</li><li><strong>Verify the setup.</strong> Check domain resolution, web routing and database connectivity.</li></ol>
+<div class="callout"><p><strong>Key takeaway:</strong> a reliable deployment depends on the pieces working together—application runtime, database, DNS and web-server routing—not simply copying application files to a server.</p></div>
+<h2>Lessons learned</h2><ul><li>Separate application, database and traffic-routing responsibilities.</li><li>Use secure remote administration and limit access to infrastructure.</li><li>Document the deployment architecture so it can be maintained and reproduced.</li></ul>
+<p class="status">This is a retrospective of a 2023 project. Software versions and hosting configurations change over time, so treat this as an overview rather than a current installation guide.</p>
 <div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a></div>
-</article></main>
-<footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
-</body></html>
+</article></main><footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer></body></html>
