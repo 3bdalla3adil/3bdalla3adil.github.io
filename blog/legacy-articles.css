@@ -15,3 +15,5 @@ pre{overflow:auto;padding:18px;border:1px solid var(--line);border-radius:14px;b
 .links{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.button{display:inline-flex;align-items:center;padding:10px 15px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.07);font-weight:650;font-size:.9rem}
 .status{padding:20px;margin-top:30px}.status p:last-child{margin-bottom:0}footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:.85rem}
 @media(max-width:640px){header.hero{padding:52px 0 32px}.navlinks{gap:10px}.grid{grid-template-columns:1fr}h2{margin-top:36px}}
+
+html[dir="rtl"] ul,html[dir="rtl"] ol{padding-left:0;padding-right:24px}html[dir="rtl"] .callout{border-left:0;border-right:3px solid var(--accent);border-radius:14px 0 0 14px}
