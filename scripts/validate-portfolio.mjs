@@ -18,7 +18,9 @@ assert.match(index, /rel="canonical"/, 'Homepage must include a canonical URL');
 assert.match(index, /id="portfolioProjectGrid"/, 'Project grid mount must exist');
 assert.match(index, /href="css\/homepage\.css"/, 'Homepage stylesheet must be external');
 assert.match(index, /src="js\/homepage\.js"[^>]*defer/, 'Homepage script must be external and deferred');
-assert.doesNotMatch(index, /<style\\b/i, 'Homepage should not contain a large inline stylesheet');
+assert.doesNotMatch(index, /<style\b/i, 'Homepage should not contain a large inline stylesheet');
+assert.doesNotMatch(index, /<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i, 'Homepage JavaScript must be external');
+assert.ok(fs.existsSync(path.join(root, 'css/homepage.css')), 'Homepage stylesheet must exist');
 assert.match(index, /id="caseStudyGrid"/, 'Case-study grid mount must exist');
 assert.match(index, /class="contact-form"/, 'Contact form must exist');
 assert.match(index, /name="_honey"/, 'Contact form honeypot must exist');
@@ -48,4 +50,4 @@ assert.ok(settings.title && settings.description && settings.contactEmail, 'Site
 // Syntax-check the external homepage JavaScript without executing browser code.
 new vm.Script(homepageScript, { filename: 'js/homepage.js' });
 
-console.log(`Portfolio validation passed: ${projects.length} projects, ${caseStudies.length} case studies, CMS configuration and inline JavaScript syntax.`);
+console.log(`Portfolio validation passed: ${projects.length} projects, ${caseStudies.length} case studies, CMS configuration and external JavaScript syntax.`);
