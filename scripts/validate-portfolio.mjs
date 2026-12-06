@@ -7,6 +7,7 @@ const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const index = read('index.html');
 const homepageScript = read('js/homepage.js');
+const homepageInteractions = read('js/homepage-interactions.js');
 const projects = JSON.parse(read('data/portfolio-projects.json'));
 const caseStudies = JSON.parse(read('data/case-studies.json'));
 const settings = JSON.parse(read('data/site-settings.json'));
@@ -49,5 +50,6 @@ assert.ok(settings.title && settings.description && settings.contactEmail, 'Site
 
 // Syntax-check the external homepage JavaScript without executing browser code.
 new vm.Script(homepageScript, { filename: 'js/homepage.js' });
+new vm.Script(homepageInteractions, { filename: 'js/homepage-interactions.js' });
 
 console.log(`Portfolio validation passed: ${projects.length} projects, ${caseStudies.length} case studies, CMS configuration and external JavaScript syntax.`);
