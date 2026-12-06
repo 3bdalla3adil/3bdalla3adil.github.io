@@ -37,7 +37,6 @@
 <h2>What I learned</h2>
 <ul><li>Arabic text processing needs explicit handling for diacritics, tatweel and contextual character forms.</li><li>Keep normalization helpers separate from API serialization and persistence so each responsibility can be tested independently.</li><li>Third-party HTML scraping is fragile: page markup and availability can change without notice.</li></ul>
 <div class="callout"><p><strong>Production-hardening note:</strong> the historical implementation invokes the dictionary helper as a subprocess during model save and depends on a third-party HTML page. Before production use, I would replace shell-based invocation with a safe Python service function, add request timeouts and error handling, cache lookup results, validate input, and keep secrets and debug settings outside source control.</p></div>
-<div class="links"><a class="button" href="https://github.com/3bdalla3adil/DjangoArabicTranslation_API">View source repository ↗</a></div>
 <div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a><a class="button" href="https://github.com/3bdalla3adil/DjangoArabicTranslation_API">View source ↗</a></div>
 </article></main>
 <footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
