@@ -39,7 +39,6 @@
 <div class="callout"><p><strong>Engineering lesson:</strong> reusing Odoo's mail composer is preferable to building an unrelated email-sending mechanism. It keeps recipient selection close to the existing mail workflow and lets the module work with Odoo's message and attachment concepts.</p></div>
 <h2>Production considerations</h2>
 <p>This is a historical Odoo module, and the repository contains an early implementation rather than a production-hardening guide. Before reusing it in a current deployment, I would review transaction boundaries, access rights, sender identity, notification content, attachment ownership and behavior for large recipient lists. In particular, per-recipient manual commits and fixed notification values should be replaced with a controlled transaction and configurable templates.</p>
-<div class="links"><a class="button" href="https://github.com/3bdalla3adil/odoo_email_custom">View module source ↗</a></div>
 <div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a><a class="button" href="https://github.com/3bdalla3adil/odoo_email_custom">View source ↗</a></div>
 </article></main>
 <footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
