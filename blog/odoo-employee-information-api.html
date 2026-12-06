@@ -26,29 +26,33 @@
 </div></header>
 <main><article class="wrap content">
 
-<p>This integration connects Odoo HR and project information with an external service-provider system. The implementation is more specific than a simple employee directory endpoint: it prepares operational metrics from attendance and project tasks, then sends the data as JSON to a configured external URL.</p>
+<p>This historical Odoo prototype was intended to report employee attendance and project activity metrics to an external service provider. The controller defines the data fields and outbound JSON request, but the preserved implementation contains defects in its employee-record selection and request handling. It should be understood as an integration prototype, not a verified working API.</p>
 <h2>Data collected from Odoo</h2>
 <p>The controller reads employee, attendance and project-task records. The outgoing record includes the employee identification number and several activity measures:</p>
 <ul><li><strong>Login count:</strong> number of attendance entries for the employee.</li><li><strong>Logout count:</strong> attendance entries with a recorded check-out.</li><li><strong>Assigned tasks:</strong> project tasks assigned to the employee's linked user.</li><li><strong>Completed tasks:</strong> assigned tasks marked as done.</li><li><strong>Total work time:</strong> the sum of recorded attendance worked hours.</li><li><strong>Activity level:</strong> a derived ratio based on assigned and completed tasks, with a zero fallback when no completed tasks exist.</li></ul>
 <h2>External API handoff</h2>
-<p>The service-provider URL and token are supplied through a small form. The controller serializes the collected data as JSON and sends it with an HTTP POST request. The request includes the service-provider token and additional integration metadata in its headers.</p>
-<pre>{
-  "EstLaborOfficeId": "1",
-  "EstSequenceNumber": "3333",
-  "IdNumber": "employee-identification",
-  "LoginCount": 12,
-  "LogoutCount": 11,
-  "AssignedTasks": 8,
-  "CompletedTasks": 5,
-  "TotalWorkTime": 42.5,
-  "ActivityLevel": 1.6
-}</pre>
-<p>The values above are illustrative only; they show the shape of the payload, not real employee information or a production response.</p>
+<p>The controller exposes two Odoo routes, both restricted to authenticated users: <code>/api/api/</code> displays a form for the service URL and token, while <code>/result</code> attempts to submit the report. The helper uses Python <code>requests.post</code> with a JSON content type and service-provider headers. In the current source, the helper wraps the employee list in another list, so the actual request body is nested; the receiving service's expected contract must be confirmed before this payload can be considered correct.</p>
+<pre>[
+  [
+    {
+      "EstLaborOfficeId": "1",
+      "EstSequenceNumber": "3333",
+      "IdNumber": "employee-identification",
+      "LoginCount": 12,
+      "LogoutCount": 11,
+      "AssignedTasks": 8,
+      "CompletedTasks": 5,
+      "TotalWorkTime": 42.5,
+      "ActivityLevel": 1.6
+    }
+  ]
+]</pre>
+<p>The values above are illustrative only. The nested array reflects the current helper's extra list wrapping; it is not confirmation that the receiving service expects this shape.</p>
 <h2>Odoo components involved</h2>
 <div class="grid"><div class="tile"><b>HR</b><span><code>hr.employee</code> and <code>hr.attendance</code></span></div><div class="tile"><b>Project</b><span><code>project.task</code> assignment and completion counts</span></div><div class="tile"><b>Controller</b><span>Authenticated Odoo HTTP routes for collecting and submitting data</span></div><div class="tile"><b>HTTP client</b><span>Python <code>requests</code> for the outbound JSON POST</span></div></div>
 <h2>Lessons from the integration</h2>
 <ul><li>Agree on a stable payload contract with the receiving service before implementing the mapping.</li><li>Keep employee identifiers and operational metrics explicit so the receiving system can validate them.</li><li>Handle network failures, invalid responses and retries without losing track of which records were reported.</li><li>Protect employee data with least-privilege access, secure token handling and careful logging.</li></ul>
-<div class="status"><p><strong>Historical implementation note:</strong> the repository contains an early integration implementation, including a filesystem-based daily guard and direct controller-side data collection. Those choices need review before production use. A hardened version should use a scheduled job or queue, validated employee domains, proper batching, secure configuration for tokens, structured error handling and no per-request filesystem state.</p></div>
+<div class="status"><p><strong>Important code-review findings:</strong> this source is a prototype and is not production-ready. The employee selection passes a domain-like list to <code>browse()</code>, although <code>browse()</code> expects record IDs; the subsequent indexing of the resulting employee list is also invalid. As written, this path is likely to fail before producing a report. The outbound request helper catches every exception but can then reference <code>res</code> before it has been assigned, and it does not set a timeout or validate the response body. The once-a-day guard relies on a local text file and compares only the day of the month, which is fragile across months and deployments. In addition, the controller uses <code>sudo()</code> for broad HR and project queries, so access and data-minimization controls need careful review.</p><p>A production redesign should use a validated employee recordset/domain, a scheduled job or queue, secure system parameters for credentials, explicit timeouts, structured error handling, idempotency and audit logging. It should also agree on the exact payload shape with the external service before sending employee data.</p></div>
 <div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a></div>
 </article></main>
 <footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
