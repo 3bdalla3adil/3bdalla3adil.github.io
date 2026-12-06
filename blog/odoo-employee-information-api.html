@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="An Odoo controller integration that packages employee attendance and project activity metrics into JSON and posts them to an external service-provider endpoint.">
+  <meta property="og:title" content="Employee Information API: Connecting Odoo HR Data to an External Service — Abdulla Bashir">
+  <meta property="og:description" content="An Odoo controller integration that packages employee attendance and project activity metrics into JSON and posts them to an external service-provider endpoint.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/odoo-employee-information-api.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="legacy-articles.css">
+  <title>Employee Information API: Connecting Odoo HR Data to an External Service | Abdulla Bashir</title>
+</head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a></div></div></nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Engineering journal · Project archive</div>
+  <h1>Employee Information API: Connecting Odoo HR Data to an External Service</h1>
+  <p class="lead">An Odoo controller integration that packages employee attendance and project activity metrics into JSON and posts them to an external service-provider endpoint.</p>
+  <div class="meta"><span>July 3, 2022</span><span class="tag">Odoo</span><span class="tag">REST API</span><span class="tag">HR</span><span class="tag">Integration</span></div>
+  <div class="hero-card"><strong>Project context</strong><p>A retrospective based on the implementation files and project notes available in the linked repositories. Technical scope and limitations are stated explicitly where the preserved source is incomplete.</p></div>
+</div></header>
+<main><article class="wrap content">
+
+<p>This integration connects Odoo HR and project information with an external service-provider system. The implementation is more specific than a simple employee directory endpoint: it prepares operational metrics from attendance and project tasks, then sends the data as JSON to a configured external URL.</p>
+<h2>Data collected from Odoo</h2>
+<p>The controller reads employee, attendance and project-task records. The outgoing record includes the employee identification number and several activity measures:</p>
+<ul><li><strong>Login count:</strong> number of attendance entries for the employee.</li><li><strong>Logout count:</strong> attendance entries with a recorded check-out.</li><li><strong>Assigned tasks:</strong> project tasks assigned to the employee's linked user.</li><li><strong>Completed tasks:</strong> assigned tasks marked as done.</li><li><strong>Total work time:</strong> the sum of recorded attendance worked hours.</li><li><strong>Activity level:</strong> a derived ratio based on assigned and completed tasks, with a zero fallback when no completed tasks exist.</li></ul>
+<h2>External API handoff</h2>
+<p>The service-provider URL and token are supplied through a small form. The controller serializes the collected data as JSON and sends it with an HTTP POST request. The request includes the service-provider token and additional integration metadata in its headers.</p>
+<pre>{
+  "EstLaborOfficeId": "1",
+  "EstSequenceNumber": "3333",
+  "IdNumber": "employee-identification",
+  "LoginCount": 12,
+  "LogoutCount": 11,
+  "AssignedTasks": 8,
+  "CompletedTasks": 5,
+  "TotalWorkTime": 42.5,
+  "ActivityLevel": 1.6
+}</pre>
+<p>The values above are illustrative only; they show the shape of the payload, not real employee information or a production response.</p>
+<h2>Odoo components involved</h2>
+<div class="grid"><div class="tile"><b>HR</b><span><code>hr.employee</code> and <code>hr.attendance</code></span></div><div class="tile"><b>Project</b><span><code>project.task</code> assignment and completion counts</span></div><div class="tile"><b>Controller</b><span>Authenticated Odoo HTTP routes for collecting and submitting data</span></div><div class="tile"><b>HTTP client</b><span>Python <code>requests</code> for the outbound JSON POST</span></div></div>
+<h2>Lessons from the integration</h2>
+<ul><li>Agree on a stable payload contract with the receiving service before implementing the mapping.</li><li>Keep employee identifiers and operational metrics explicit so the receiving system can validate them.</li><li>Handle network failures, invalid responses and retries without losing track of which records were reported.</li><li>Protect employee data with least-privilege access, secure token handling and careful logging.</li></ul>
+<div class="status"><p><strong>Historical implementation note:</strong> the repository contains an early integration implementation, including a filesystem-based daily guard and direct controller-side data collection. Those choices need review before production use. A hardened version should use a scheduled job or queue, validated employee domains, proper batching, secure configuration for tokens, structured error handling and no per-request filesystem state.</p></div>
+<div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a></div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
+</body></html>

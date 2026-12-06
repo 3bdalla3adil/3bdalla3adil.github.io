@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A compact Odoo utility documented to generate random dates inside a supplied range and send individual messages.">
+  <meta property="og:title" content="Random Dates Generator: A Small Odoo Automation Utility — Abdulla Bashir">
+  <meta property="og:description" content="A compact Odoo utility documented to generate random dates inside a supplied range and send individual messages.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/odoo-random-dates-generator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="legacy-articles.css">
+  <title>Random Dates Generator: A Small Odoo Automation Utility | Abdulla Bashir</title>
+</head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a></div></div></nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Engineering journal · Project archive</div>
+  <h1>Random Dates Generator: A Small Odoo Automation Utility</h1>
+  <p class="lead">A compact Odoo utility documented to generate random dates inside a supplied range and send individual messages.</p>
+  <div class="meta"><span>August 17, 2022</span><span class="tag">Python</span><span class="tag">Odoo</span><span class="tag">Automation</span></div>
+  <div class="hero-card"><strong>Project context</strong><p>A retrospective based on the implementation files and project notes available in the linked repositories. Technical scope and limitations are stated explicitly where the preserved source is incomplete.</p></div>
+</div></header>
+<main><article class="wrap content">
+
+<p>This project is a small Odoo utility with a focused purpose: generate random dates within a defined date range and send individual messages. The original portfolio entry records the behavior but does not include the module source or a detailed technical specification in the current website repository.</p>
+<h2>The workflow</h2>
+<div class="grid"><div class="tile"><b>1 · Define the range</b><span>Provide the lower and upper date boundaries for the operation.</span></div><div class="tile"><b>2 · Generate dates</b><span>Create random date values constrained to the requested interval.</span></div><div class="tile"><b>3 · Send messages</b><span>Use the generated dates in individual message deliveries.</span></div></div>
+<h2>Why keep the range explicit?</h2>
+<p>A date generator is only useful when its output respects the business window. The lower and upper bounds define the valid interval, making the result easier to reason about than unconstrained random date values.</p>
+<h2>Separating generation from delivery</h2>
+<p>The project description identifies two distinct responsibilities: producing dates and sending messages. Keeping those steps conceptually separate makes the workflow easier to validate. Date generation can be checked against the requested range, while message delivery can be reviewed independently.</p>
+<div class="callout"><p><strong>Important scope boundary:</strong> the preserved project summary does not specify the randomization algorithm, whether duplicate dates are allowed, the Odoo model or wizard fields, or the message transport. This article deliberately avoids inventing those implementation details.</p></div>
+<h2>What this utility illustrates</h2>
+<ul><li>Turn a repetitive date-selection task into a bounded, repeatable application workflow.</li><li>Validate generated values against the input range before using them.</li><li>Keep the date-generation concern distinct from the side effect of sending messages.</li></ul>
+<div class="links"><a class="button" href="../blog.html">← Back to engineering journal</a><a class="button" href="../index.html">Back to portfolio</a></div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · Software engineering, ERP and digital systems.</div></footer>
+</body></html>
