@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A practical Odoo 13 to 19 upgrade journey: modernizing accounting reports, OWL frontends, themes, custom addons, migration compatibility and honest release validation.">
+  <meta property="og:title" content="The Odoo 19 Upgrade Journey — Abdulla Bashir">
+  <meta property="og:description" content="From legacy custom addons to Odoo 19: accounting reports, OWL interfaces, theme work, asset cleanup and migration lessons.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/odoo-13-to-19-upgrade-journey.html">
+  <title>The Odoo 19 Upgrade Journey | Abdulla Bashir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--max:940px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.10),transparent 28%),var(--bg);color:var(--text);font:16px/1.8 Inter,system-ui,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    nav{border-bottom:1px solid var(--line);background:rgba(7,17,31,.88)}nav .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:18px;font-size:.88rem;color:var(--muted)}
+    header.hero{padding:76px 0 42px}.eyebrow{font:600 .76rem "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2.3rem,6vw,4.35rem);line-height:1.07;letter-spacing:-.065em;margin:18px 0}.lead{font-size:1.16rem;color:#c0d0e2;max-width:850px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:.84rem}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.025)}
+    .hero-card,.status,.tile{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .hero-card{margin-top:30px;padding:23px;border-color:rgba(100,216,255,.2);background:linear-gradient(135deg,rgba(19,44,69,.9),rgba(11,23,40,.9))}
+    .hero-card strong{display:block;font-size:1.08rem;margin-bottom:6px}.hero-card p{margin:0;color:var(--muted)}
+    main{padding:8px 0 76px}.content{max-width:790px;margin:auto}h2{font-size:1.72rem;letter-spacing:-.04em;margin:48px 0 13px;line-height:1.2}h3{font-size:1.12rem;margin:25px 0 8px}p{color:#c1cfe0;margin:0 0 16px}
+    ul,ol{color:#c1cfe0;padding-left:24px}li{margin:8px 0}.callout{padding:18px 21px;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:rgba(100,216,255,.06);margin:23px 0}.callout p{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{padding:17px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:.9rem;color:var(--muted)}
+    code{font:.88em "JetBrains Mono",monospace;color:#bceeff;background:rgba(100,216,255,.08);padding:2px 6px;border-radius:6px}
+    .status{padding:19px;margin:22px 0}.status strong{color:#fff}.status p{margin:7px 0 0}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-flex;padding:10px 15px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.08);font-weight:700}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.85rem}
+    @media(max-width:620px){header.hero{padding:52px 0 32px}.grid{grid-template-columns:1fr}.navlinks{gap:11px;font-size:.82rem}.hero-card{padding:19px}h2{font-size:1.5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a><a href="https://github.com/3bdalla3adil/addons">Addons repository</a></div></div></nav>
+<header class="hero wrap">
+  <div class="eyebrow">ERP engineering · Odoo 13 → 19 · Migration · Frontend</div>
+  <h1>From Legacy Addons to Odoo 19: The Upgrade Journey</h1>
+  <p class="lead">A multi-stage engineering journey across custom Odoo addons: carrying business-critical accounting workflows forward, rebuilding legacy interfaces around the modern frontend framework, cleaning assets and dependencies, and learning to distinguish a successful code review from a verified production upgrade.</p>
+  <div class="meta"><span>By Abdulla Bashir</span><span>December 14, 2026</span><span class="tag">Technical case study</span><span class="tag">Odoo 13–19</span><span class="tag">Python · JavaScript · XML · SCSS</span></div>
+  <div class="hero-card"><strong>The real challenge</strong><p>An Odoo major-version upgrade is not just a Python compatibility exercise. Custom views, client actions, JavaScript modules, asset bundles, report exports, themes, dependencies and upgrade scripts all have to agree with the target version—without losing the business behaviour users already rely on.</p></div>
+</header>
+<main><article class="content">
+  <h2>Where the journey started</h2>
+  <p>The work focused on moving a portfolio of custom addons from an Odoo 13-era codebase toward Odoo 19. The starting point was not a single isolated module. It was a connected ERP environment containing accounting reports, spreadsheet exports, operational addons, backend customizations and a visual theme.</p>
+  <p>That changed the migration strategy. Rather than treating every traceback as a one-line fix, I grouped the work by shared foundations: module manifests and dependencies, backend assets, frontend architecture, report actions, and the accounting workflows behind each screen.</p>
+  <div class="grid">
+    <div class="tile"><b>Migration scope</b><span>Custom addons and their integration points across the Odoo 19 stack.</span></div>
+    <div class="tile"><b>Frontend direction</b><span>Modern JavaScript modules, OWL components, registries and supported asset bundles.</span></div>
+    <div class="tile"><b>Business priority</b><span>Preserve accounting calculations, drill-downs, filters and export workflows.</span></div>
+    <div class="tile"><b>Delivery approach</b><span>Focused branches and pull requests, static review, then staging validation.</span></div>
+  </div>
+
+  <h2>1. Rebuilding the dynamic accounting reports</h2>
+  <p>The most substantial frontend stream was the dynamic accounting reports. Five report experiences were brought into the Odoo 19 migration and review cycle:</p>
+  <ul>
+    <li>Financial Report</li>
+    <li>General Ledger</li>
+    <li>Partner Ageing</li>
+    <li>Partner Ledger</li>
+    <li>Trial Balance</li>
+  </ul>
+  <p>The work was broader than making the screens load. It included reviewing OWL client actions, reactive filter state, report navigation and drill-down behaviour, pagination, report data rendering, and the connection between the interface and PDF/XLSX output. XML templates and SCSS were reviewed alongside JavaScript so that the three layers remained consistent.</p>
+  <p>Several details needed special attention. Partner Ageing required row-level and ageing presentation corrections. Trial Balance needed its retained-earnings and subtotal structures represented in the report rows rather than being treated as unrelated summary cards. General Ledger and Partner Ledger received focused reliability and company-scope review.</p>
+  <div class="callout"><p><strong>Lesson:</strong> a dynamic report is a complete user workflow—not just a query or a table. Filters, company context, drill-downs, pagination, totals and exports must tell the same accounting story.</p></div>
+
+  <h2>2. Modernizing the Allure backend theme</h2>
+  <p>The Allure theme touched shared backend navigation and user preferences, so compatibility problems could affect more than one page. The migration work covered its OWL-based preferences panel, sidebar, app switcher, navigation modes, favourites, dark mode, density settings, accent colours and responsive styling.</p>
+  <p>It also involved less visible but important work: correcting navbar selectors, aligning the theme with the Odoo asset pipeline, and cleaning up font and style references. The objective was to preserve the theme's identity while making its implementation fit the newer backend rather than relying on outdated frontend assumptions.</p>
+
+  <h2>3. Fixing app_odoo_customize</h2>
+  <p>The <code>app_odoo_customize</code> frontend needed its own Odoo 19 compatibility pass. The work addressed the title service, user-menu registry integration, branding and visibility settings, settings-page layout, and related SCSS. This is a good example of why frontend migration must follow the framework's current extension points instead of simply carrying old selectors and hooks forward.</p>
+
+  <h2>4. Bringing supporting addons into line</h2>
+  <p>The surrounding addons mattered because they provide shared report actions, assets and backend behaviour. The migration and review stream included work such as:</p>
+  <ul>
+    <li><strong>Stock Card Report:</strong> moving the report interface toward an OWL client action and adapting stock quantity handling to Odoo 19.</li>
+    <li><strong>om_account_asset:</strong> removing obsolete field-widget JavaScript and duplicate SCSS asset registration.</li>
+    <li><strong>send_report_to_printer:</strong> updating report-action integration and direct printing with a PDF fallback.</li>
+    <li><strong>dynamic_xlsx:</strong> reviewing Odoo 19 XLSX report integration and action declarations.</li>
+    <li><strong>account_parent:</strong> resolving duplicate chart-of-accounts client-action registration and frontend asset issues.</li>
+    <li><strong>date_range:</strong> removing an invalid backend asset reference.</li>
+    <li><strong>bi_customer_overdue_statement and swar_eldahab:</strong> reviewing report views, exports and company/city filter behaviour.</li>
+    <li><strong>hide_any_menu and payroll_pivot_reports:</strong> addressing supporting compatibility and integration concerns.</li>
+  </ul>
+  <p>These changes illustrate a recurring migration pattern: an addon can fail because of a stale asset path, a removed field widget, a duplicate registry entry or an outdated action declaration—even when its core Python business logic is still valid.</p>
+
+  <h2>5. Dependencies, manifests and upgrade behaviour</h2>
+  <p>Another stream focused on module loading and database upgrades. Odoo 19 exposed assumptions that had been carried by older manifests, optional modules or enterprise dependencies. The cleanup work included reviewing dependency declarations, stale references and migration scripts, and identifying modules that should not be treated as available in the target environment.</p>
+  <p>The goal was to make upgrades repeatable: an installed module should declare what it actually needs, load its data and assets in the correct order, and avoid depending on removed or unavailable components. A successful one-time manual patch is not enough if the next base or addon upgrade recreates the same failure.</p>
+
+  <h2>6. The review process: small changes, explicit scope</h2>
+  <p>As the number of affected addons grew, I split the work into focused pull requests and branches instead of mixing every fix into one large migration commit. The review stream included OWL migration, theme improvements, dynamic report stabilization, legacy asset removal, stock-card and asset-report cleanup, and targeted fixes for report reliability.</p>
+  <p>Examples from the work history include PRs #53, #56, #61, #67, #90, #92, #94, #96 and #99, followed by focused review work in #100–#103. Some of these changes were merged while later frontend and reliability reviews remained open. Keeping those states explicit matters: an open pull request is not a merged deliverable.</p>
+
+  <h2>7. What static review can—and cannot—prove</h2>
+  <p>One late review pass across the dynamic report frontend found issues that were easy to miss when looking at only one file type. The Trial Balance JavaScript needed to append retained-earnings and subtotal structures into the report rows. SCSS contained stray block terminators and an empty rule, and invalid CSS custom-property declarations needed to become actual CSS properties.</p>
+  <p>Structural checks were performed on XML, JavaScript delimiters and SCSS delimiters. Those checks help catch malformed files, but they are not substitutes for the full Odoo toolchain. They do not prove that QWeb templates parse in the target database, Sass compiles, JavaScript passes the project's lint rules, or the screens behave correctly in a browser.</p>
+  <div class="status">
+    <strong>Verification status — December 14, 2026</strong>
+    <p>The migration has made substantial implementation and code-review progress across the areas described above. However, the complete portfolio should not be described as production-verified yet. Final confidence still requires module upgrades on the target staging database, browser interaction checks, asset compilation, and validation of PDF/XLSX and accounting results. Some focused pull requests were still open during this review period.</p>
+  </div>
+
+  <h2>8. The validation checklist I am carrying forward</h2>
+  <ol>
+    <li>Install or upgrade each in-scope addon on a representative Odoo 19 database.</li>
+    <li>Confirm that manifests, dependencies, XML data and migration scripts load cleanly.</li>
+    <li>Check browser console and network output after loading the backend assets.</li>
+    <li>Exercise every report's filters, company context, drill-downs, pagination and totals.</li>
+    <li>Generate PDF and XLSX files and compare their figures with the on-screen report.</li>
+    <li>Test theme preferences, navigation, responsive layout and user-menu behaviour.</li>
+    <li>Run the available automated tests when the environment and CI budget allow, then record any remaining manual checks.</li>
+  </ol>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li><strong>Upgrade the architecture, not just the syntax.</strong> Odoo's frontend extension points and asset conventions evolve; old patterns need deliberate replacement.</li>
+    <li><strong>Review XML, JavaScript and SCSS together.</strong> A valid client action can still fail because its template or assets are wrong.</li>
+    <li><strong>Protect accounting behaviour.</strong> A report that renders but changes its company scope, totals or drill-down logic is not a successful migration.</li>
+    <li><strong>Separate implementation from verification.</strong> Static checks, a merged PR, a successful module upgrade and production readiness are different milestones.</li>
+    <li><strong>Make migration repeatable.</strong> Dependency and upgrade-script fixes should survive the next upgrade—not just today's database state.</li>
+  </ul>
+
+  <h2>Explore the work</h2>
+  <p>This article records the engineering journey and the state of the work as of December 14, 2026. It is intentionally transparent about what has been implemented, what has been reviewed, and what still needs runtime validation.</p>
+  <div class="links">
+    <a class="button" href="https://github.com/3bdalla3adil/addons">Explore the addons repository ↗</a>
+    <a class="button" href="https://github.com/3bdalla3adil/addons/pulls">Review the pull requests ↗</a>
+    <a class="button" href="../blog.html">More articles ↗</a>
+    <a class="button" href="../index.html">Back to portfolio ↗</a>
+  </div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · ERP engineering, software development and automation.</div></footer>
+</body>
+</html>
