@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A focused Odoo 13 to 19 migration case study for account_parent: wizard access, account hierarchy paths, OWL templates, scrolling, report UX and monetary rendering.">
+  <meta property="og:title" content="Migrating account_parent from Odoo 13 to Odoo 19 — Abdulla Bashir">
+  <meta property="og:description" content="How the Chart of Accounts hierarchy report was adapted for Odoo 19, from backend access and parent paths to OWL rendering and usability.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://3bdalla3adil.github.io/blog/account-parent-odoo-13-to-19.html">
+  <title>Migrating account_parent from Odoo 13 to Odoo 19 | Abdulla Bashir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--max:940px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.10),transparent 28%),var(--bg);color:var(--text);font:16px/1.8 Inter,system-ui,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+    nav{border-bottom:1px solid var(--line);background:rgba(7,17,31,.88)}nav .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:18px;font-size:.88rem;color:var(--muted)}
+    header.hero{padding:76px 0 42px}.eyebrow{font:600 .76rem "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2.3rem,6vw,4.35rem);line-height:1.07;letter-spacing:-.065em;margin:18px 0}.lead{font-size:1.16rem;color:#c0d0e2;max-width:850px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:.84rem}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.025)}
+    .hero-card,.status,.tile{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .hero-card{margin-top:30px;padding:23px;border-color:rgba(100,216,255,.2);background:linear-gradient(135deg,rgba(19,44,69,.9),rgba(11,23,40,.9))}
+    .hero-card strong{display:block;font-size:1.08rem;margin-bottom:6px}.hero-card p{margin:0;color:var(--muted)}
+    main{padding:8px 0 76px}.content{max-width:790px;margin:auto}h2{font-size:1.72rem;letter-spacing:-.04em;margin:48px 0 13px;line-height:1.2}h3{font-size:1.12rem;margin:25px 0 8px}p{color:#c1cfe0;margin:0 0 16px}
+    ul,ol{color:#c1cfe0;padding-left:24px}li{margin:8px 0}.callout{padding:18px 21px;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:rgba(100,216,255,.06);margin:23px 0}.callout p{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{padding:17px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:.9rem;color:var(--muted)}
+    code{font:.88em "JetBrains Mono",monospace;color:#bceeff;background:rgba(100,216,255,.08);padding:2px 6px;border-radius:6px}
+    .status{padding:19px;margin:22px 0}.status strong{color:#fff}.status p{margin:7px 0 0}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-flex;padding:10px 15px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.08);font-weight:700}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.85rem}
+    @media(max-width:620px){header.hero{padding:52px 0 32px}.grid{grid-template-columns:1fr}.navlinks{gap:11px;font-size:.82rem}.hero-card{padding:19px}h2{font-size:1.5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a><a href="https://github.com/3bdalla3adil/addons/tree/salmawit/staging/19.0/account_parent">account_parent source</a></div></div></nav>
+<header class="hero wrap">
+  <div class="eyebrow">ERP engineering · Odoo 13 → 19 · Accounting · OWL</div>
+  <h1>Bringing the Chart of Accounts Hierarchy from Odoo 13 to Odoo 19</h1>
+  <p class="lead">A focused migration story about <code>account_parent</code>: preserving the familiar expandable Chart of Accounts experience while adapting its wizard permissions, hierarchy data, client-side templates, monetary rendering and report layout to Odoo 19.</p>
+  <div class="meta"><span>By Abdulla Bashir</span><span>December 20, 2026</span><span class="tag">Technical case study</span><span class="tag">Python · OWL · XML · SCSS</span><span class="tag">Odoo 13–19</span></div>
+  <div class="hero-card"><strong>The user experience to preserve</strong><p>The Odoo 13 report presented a clear company heading, report filters, indented account rows, expandable parent accounts and aligned debit, credit and balance columns. The migration goal was to retain that workflow—not merely make the new client action load.</p></div>
+</header>
+<main><article class="content">
+  <h2>Why this module needed more than a version bump</h2>
+  <p><code>account_parent</code> provides a hierarchical Chart of Accounts report. Users need to move through account groups, understand parent and child relationships, inspect balances and open the underlying journal items. Each part crosses a different Odoo layer: transient wizard access, the account model's hierarchy storage, server-side report generation, XML templates and browser-side OWL interactions.</p>
+  <p>Odoo 19 made it important to validate those layers independently. A report can return correct data and still fail because the wizard is inaccessible, a hierarchy path is missing, an Owl expression uses the wrong syntax, or a dynamically inserted row renders formatted values incorrectly.</p>
+  <div class="grid">
+    <div class="tile"><b>Backend and security</b><span>Wizard access for accounting users and a reliable account hierarchy.</span></div>
+    <div class="tile"><b>Frontend compatibility</b><span>Owl template expressions, client-action rendering and dynamic row insertion.</span></div>
+    <div class="tile"><b>Report usability</b><span>Readable headings, clear hierarchy, aligned figures and practical scrolling.</span></div>
+    <div class="tile"><b>Accounting integrity</b><span>Preserve the report's figures, currency formatting, drill-down and export workflows.</span></div>
+  </div>
+
+  <h2>1. Restore access to the report wizard</h2>
+  <p>The first issue was not visual: users needed the correct access rights to open the transient <code>account.open.chart</code> wizard. The module received explicit access-control entries for the intended accounting user and read-only groups, and its manifest was updated to load the access file.</p>
+  <p>This is a small but important migration lesson. A wizard that worked under an older security setup should not depend on administrator access in the newer database. Access must be declared for the business roles that are expected to use the report.</p>
+  <p><a href="https://github.com/3bdalla3adil/addons/pull/129">PR #129 — wizard access rights</a> was merged into <code>salmawit/staging/19.0</code>.</p>
+
+  <h2>2. Rebuild missing account hierarchy paths</h2>
+  <p>The hierarchy relies on Odoo's parent-store mechanism. Existing account records can predate the hierarchy configuration or have an empty <code>parent_path</code>. In that state, hierarchical domain operations such as <code>child_of</code> may not return the expected descendants.</p>
+  <p>The migration added a reusable recomputation helper and invoked it from both the module's post-install hook and its versioned post-migration script. It uses the ORM's parent-store computation rather than trying to construct path strings manually. This keeps the hierarchy consistent with Odoo's own model behaviour and also handles inactive accounts during the rebuild.</p>
+  <p><a href="https://github.com/3bdalla3adil/addons/pull/130">PR #130 — rebuild account parent paths</a> was merged. The same review also considered the surrounding JavaScript, XML and wizard behaviour rather than treating the database fix in isolation.</p>
+
+  <h2>3. Correct the Owl template expression</h2>
+  <p>The first frontend regression appeared when the user expanded or collapsed an account. The browser reported a template compilation error containing generated code similar to <code>ctx['not']ctx['l'].unfoldable</code>.</p>
+  <p>The cause was a Python-style negation expression in an Owl template. Odoo's client-side Owl expressions use JavaScript syntax, so <code>not l.unfoldable</code> had to become <code>!l.unfoldable</code>. The change was deliberately limited to the condition; the account logic did not need to be rewritten.</p>
+  <p><a href="https://github.com/3bdalla3adil/addons/pull/131">PR #131 — correct the Owl condition</a> was merged into the Odoo 19 staging branch.</p>
+
+  <h2>4. Make long hierarchies usable</h2>
+  <p>The next problem was the report viewport. A Chart of Accounts can contain many nested groups and leaf accounts, so the report needs a predictable vertical scroll area and horizontal access to all financial columns. The layout work added a constrained report region, vertical and horizontal overflow handling, and a sticky table header while accounting for the surrounding Odoo client-action layout.</p>
+  <p>The presentation was then brought closer to the Odoo 13 experience: a prominent company heading, a compact summary of report filters, clear column headers, indentation for child accounts, stronger parent-row emphasis, alternating row backgrounds and right-aligned financial figures. The aim was to improve scanability without changing accounting calculations or the report's interaction handlers.</p>
+  <p><a href="https://github.com/3bdalla3adil/addons/pull/132">PR #132 — scrolling behaviour</a> and <a href="https://github.com/3bdalla3adil/addons/pull/133">PR #133 — hierarchy layout and presentation</a> were merged.</p>
+
+  <h2>5. Preserve monetary formatting in expanded rows</h2>
+  <p>A later screenshot exposed a subtle issue: rows loaded after clicking an expand control displayed literal markup such as <code>&lt;span class="oe_currency_value"&gt;480,000.00&lt;/span&gt;</code> instead of a formatted amount.</p>
+  <p>The initial report and dynamically expanded rows followed different rendering paths. The server returned monetary values formatted with Odoo's QWeb monetary widget, but the client-side <code>renderToString()</code> path treated those values as ordinary strings. Owl escaped the markup, making the HTML visible to the user.</p>
+  <p>The targeted fix marks only the known server-generated monetary formatter fields—initial balance, debit, credit, balance and ending balance—as Owl markup before rendering the inserted rows. Account names, codes, types and other text remain escaped. This distinction matters: fixing the display should not turn arbitrary account data into trusted HTML.</p>
+  <p><a href="https://github.com/3bdalla3adil/addons/pull/134">PR #134 — preserve monetary formatting</a> was merged.</p>
+
+  <h2>The sequence of focused changes</h2>
+  <ol>
+    <li><strong>PR #129:</strong> grant the intended accounting roles access to the report wizard.</li>
+    <li><strong>PR #130:</strong> rebuild missing account hierarchy paths through the ORM.</li>
+    <li><strong>PR #131:</strong> replace Python negation with valid JavaScript syntax in the Owl template.</li>
+    <li><strong>PR #132:</strong> make the hierarchy report scrollable.</li>
+    <li><strong>PR #133:</strong> improve the report's visual hierarchy and readability.</li>
+    <li><strong>PR #134:</strong> preserve trusted monetary markup when inserting expanded rows.</li>
+  </ol>
+  <p>Keeping these changes in focused pull requests made each failure easier to isolate and review. It also created a useful history: security, data integrity, template compatibility, layout and rendering were handled as separate concerns rather than bundled into one opaque migration patch.</p>
+
+  <h2>What this migration reinforced</h2>
+  <ul>
+    <li><strong>Check the data model before changing the UI.</strong> A hierarchy report depends on valid parent paths, not just a tree-shaped template.</li>
+    <li><strong>Use the target frontend's language rules.</strong> Owl expressions are JavaScript; Python syntax does not belong in client-side template conditions.</li>
+    <li><strong>Test the dynamic path.</strong> A page that renders correctly on first load may still break when rows are fetched and inserted later.</li>
+    <li><strong>Trust only the data that should be trusted.</strong> Monetary formatter output can be marked as markup, while account-provided text should remain escaped.</li>
+    <li><strong>Design for real report size.</strong> Scroll behaviour, sticky headings, indentation and aligned amounts are core usability features for accounting users.</li>
+    <li><strong>Separate merge status from runtime proof.</strong> A merged pull request records an integrated code change; it does not prove that every browser interaction has passed on the staging database.</li>
+  </ul>
+
+  <h2>Verification status</h2>
+  <div class="status">
+    <strong>Code integration — December 20, 2026</strong>
+    <p>PRs #129–#134 described in this case study were merged into <code>salmawit/staging/19.0</code>. The changes cover wizard ACLs, parent-path recomputation, an Owl template condition, scrolling, report presentation and monetary markup in expanded rows.</p>
+    <p><strong>Runtime validation remains separate.</strong> The available review history does not establish a complete end-to-end browser test on the deployed Odoo 19 database. The final checks are to upgrade the module, open the report as the intended accounting roles, expand and collapse multiple levels, verify long-list scrolling and currency display, open journal items, and test PDF/XLS exports.</p>
+  </div>
+
+  <h2>Explore the implementation</h2>
+  <p>The changes were integrated into the Odoo 19 staging branch through focused pull requests.</p>
+  <div class="links">
+    <a class="button" href="https://github.com/3bdalla3adil/addons/tree/salmawit/staging/19.0/account_parent">View account_parent on staging ↗</a>
+    <a class="button" href="https://github.com/3bdalla3adil/addons/pulls?q=is%3Apr+account_parent">Explore account_parent pull requests ↗</a>
+    <a class="button" href="../blog.html">More articles ↗</a>
+    <a class="button" href="../index.html">Back to portfolio ↗</a>
+  </div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · ERP engineering, software development and automation.</div></footer>
+</body>
+</html>
