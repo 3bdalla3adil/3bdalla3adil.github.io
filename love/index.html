@@ -33,7 +33,7 @@ main{position:relative;z-index:2;width:min(760px,calc(100% - 30px));margin:auto;
     <p class="intro">If I could fold the distance into something small, I'd wrap it in a ribbon and send it straight to your hands. Until I can, I made you this little world.</p>
     <div class="scene"><div class="halo"></div><div class="heart-burst" id="heartBurst" aria-hidden="true"></div><button class="gift-button" id="gift" aria-label="Open the gift"><span class="gift-lid"></span><span class="bow"></span><span class="gift-base"></span><span class="ribbon-v"></span><span class="ribbon-h"></span></button></div>
     <div class="tap" id="hint">Take a breath… then open what my heart has been holding ✨</div>
-    <div class="sound-state"><span class="equalizer" id="eq"><i></i><i></i><i></i><i></i></span><span id="soundLabel">A melody is waiting inside</span></div>
+    <div class="sound-state"><span class="equalizer" id="eq"><i></i><i></i><i></i><i></i></span><span id="soundLabel">Dreamer ringtone is waiting inside</span></div>
   </section>
   <section class="chapter" id="chapter1">
     <span class="heart-mark">♡</span><h2>First, a little piece<br>of my heart.</h2>
@@ -68,6 +68,21 @@ const $=id=>document.getElementById(id);
 const stars=$('stars'),dust=$('dust'),confetti=$('confetti'),heartPops=$('heartPops');
 for(let i=0;i<115;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--d',(1.5+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';stars.appendChild(s)}
 for(let i=0;i<24;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.setProperty('--d',(10+Math.random()*18)+'s');d.style.animationDelay=(-Math.random()*20)+'s';dust.appendChild(d)}
+let dreamerStarted=false;
+function startDreamer(){
+  const player=$('dreamerPlayer');
+  player.classList.add('active');
+  if(dreamerStarted)return;
+  dreamerStarted=true;
+  const frame=document.createElement('iframe');
+  frame.src='https://videopress.com/embed/sGUGN8LS?autoplay=1&loop=1&playsinline=1';
+  frame.title='Dreamer iPhone ringtone';
+  frame.allow='autoplay; encrypted-media; picture-in-picture';
+  frame.allowFullscreen=true;
+  player.appendChild(frame);
+  $('soundLabel').textContent='Dreamer ringtone · tap play if your browser blocks autoplay';
+  $('eq').classList.add('playing');
+}
 let current=0,celebrated=false;
 const chapters=[0,1,2,3,4].map(n=>$('chapter'+n));
 function show(n){chapters[current].classList.remove('show');if(current===0)chapters[0].style.display='none';current=n;if(n===0)chapters[0].style.display='block';else chapters[n].classList.add('show');[...$('progress').children].forEach((p,i)=>p.classList.toggle('active',i===n));}
