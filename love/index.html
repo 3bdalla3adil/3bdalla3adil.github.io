@@ -76,12 +76,12 @@ function startDreamer(){
   if(dreamerStarted)return;
   dreamerStarted=true;
   const frame=document.createElement('iframe');
-  frame.src='https://videopress.com/embed/sGUGN8LS?autoplay=0&loop=1&playsinline=1&controls=1';
+  frame.src='https://videopress.com/embed/sGUGN8LS?autoplay=1&loop=1&playsinline=1&controls=1';
   frame.title='Dreamer iPhone ringtone';
   frame.allow='autoplay; encrypted-media; picture-in-picture';
   frame.allowFullscreen=true;
   player.appendChild(frame);
-  $('soundLabel').textContent='Dreamer ringtone · press play in the player below';
+  $('soundLabel').textContent='Starting Dreamer…';
   $('eq').classList.remove('playing');
   setTimeout(()=>player.scrollIntoView({behavior:'smooth',block:'nearest'}),450);
 }
