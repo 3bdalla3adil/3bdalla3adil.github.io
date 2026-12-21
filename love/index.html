@@ -60,7 +60,8 @@ main{position:relative;z-index:2;width:min(760px,calc(100% - 30px));margin:auto;
     <p class="gold serif"><em>I'm missing you. I'm cheering for you. I'm loving you — always.</em></p>
     <div class="action-row"><button class="action primary" id="replay">Relive our little universe ↻</button></div>
   </section>
-  <div class="dreamer-player" id="dreamerPlayer" aria-label="Dreamer ringtone player"></div>\n  <div class="progress" id="progress" aria-label="Gift journey progress"><span class="active"></span><span></span><span></span><span></span><span></span></div>
+  <div class="dreamer-player" id="dreamerPlayer" aria-label="Dreamer ringtone player"></div>
+  <div class="progress" id="progress" aria-label="Gift journey progress"><span class="active"></span><span></span><span></span><span></span><span></span></div>
   <div class="tiny">Made with a full heart · A little reminder that love travels</div>
 </article></main>
 <script>
@@ -75,12 +76,12 @@ function startDreamer(){
   if(dreamerStarted)return;
   dreamerStarted=true;
   const frame=document.createElement('iframe');
-  frame.src='https://videopress.com/embed/sGUGN8LS?autoplay=1&loop=1&playsinline=1&controls=1';
+  frame.src='https://videopress.com/embed/sGUGN8LS?autoplay=0&loop=1&playsinline=1&controls=1';
   frame.title='Dreamer iPhone ringtone';
   frame.allow='autoplay; encrypted-media; picture-in-picture';
   frame.allowFullscreen=true;
   player.appendChild(frame);
-  $('soundLabel').textContent='Dreamer ringtone · use the player controls below if it does not start';
+  $('soundLabel').textContent='Dreamer ringtone · press play in the player below';
   $('eq').classList.remove('playing');
   setTimeout(()=>player.scrollIntoView({behavior:'smooth',block:'nearest'}),450);
 }
@@ -94,7 +95,8 @@ function melody(){if(!audio||!musicOn)return;const t=audio.currentTime;const bea
 async function startMusic(){makeAudio();if(!audio)return;await audio.resume();musicOn=true;master.gain.cancelScheduledValues(audio.currentTime);master.gain.setTargetAtTime(.8,audio.currentTime,.8);$('eq').classList.add('playing');$('soundLabel').textContent='Heartstrings · a melody made for us';$('musicToggle').textContent='Pause the music ♫';melody()}
 function stopMusic(){musicOn=false;clearTimeout(musicTimer);if(audio&&master)master.gain.setTargetAtTime(.0001,audio.currentTime,.35);$('eq').classList.remove('playing');$('soundLabel').textContent='The melody is resting';if($('musicToggle'))$('musicToggle').textContent='Play the music ♫'}
 function burst(big=false){const palette=['#a987f5','#c5a3ff','#e2d0ff','#fbf7ff','#8e72d8'];for(let i=0;i<(big?190:75);i++){const p=document.createElement('i');p.style.left=(big?Math.random()*100:25+Math.random()*50)+'%';p.style.background=palette[Math.floor(Math.random()*palette.length)];p.style.setProperty('--x',((Math.random()-.5)*(big?650:260))+'px');p.style.setProperty('--t',(3+Math.random()*3)+'s');p.style.animationDelay=Math.random()*.6+'s';confetti.appendChild(p);setTimeout(()=>p.remove(),7000)}}
-function popHearts(){const layer=$('heartBurst');layer.replaceChildren();const colors=['#a987f5','#c5a3ff','#e2d0ff','#8e72d8','#fbf7ff'];for(let i=0;i<22;i++){const h=document.createElement('span');h.className='heart-pop';h.textContent=['♥','♡','❤'][i%3];const angle=(-155+Math.random()*130)*Math.PI/180;const distance=95+Math.random()*145;h.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');h.style.setProperty('--dy',(-Math.sin(angle)*distance-35)+'px');h.style.setProperty('--r',(-35+Math.random()*70)+'deg');h.style.setProperty('--scale',(0.65+Math.random()*.9).toFixed(2));h.style.setProperty('--size',(17+Math.random()*23)+'px');h.style.setProperty('--color',colors[i%colors.length]);h.style.setProperty('--duration',(1.5+Math.random()*.9)+'s');h.style.setProperty('--delay',(Math.random()*.28)+'s');layer.appendChild(h)}setTimeout(()=>layer.replaceChildren(),3000)}\n$('gift').addEventListener('click',()=>{if(current!==0)return;$('gift').classList.add('open');popHearts();$('hint').textContent='A little magic, just for you…';startDreamer();setTimeout(()=>{show(1);burst()},650)});
+function popHearts(){const layer=$('heartPops');layer.replaceChildren();const rect=$('gift').getBoundingClientRect();const originX=rect.left+rect.width/2;const originY=rect.top+rect.height*.42;const colors=['#a879f5','#cbb4ff','#e5d5ff','#8e63d9','#f4edff'];for(let i=0;i<34;i++){const h=document.createElement('span');h.className='popping-heart';h.textContent=['♥','♡','❤','💕'][i%4];const angle=(-155+Math.random()*130)*Math.PI/180;const distance=100+Math.random()*180;h.style.setProperty('--left',originX+'px');h.style.setProperty('--top',originY+'px');h.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');h.style.setProperty('--dy',(-Math.sin(angle)*distance-55)+'px');h.style.setProperty('--r',(-35+Math.random()*70)+'deg');h.style.setProperty('--scale',(0.65+Math.random()*.9).toFixed(2));h.style.setProperty('--size',(18+Math.random()*25)+'px');h.style.setProperty('--color',colors[i%colors.length]);h.style.setProperty('--duration',(1.7+Math.random()*.9)+'s');h.style.setProperty('--delay',(Math.random()*.22)+'s');layer.appendChild(h)}setTimeout(()=>layer.replaceChildren(),3200)}
+$('gift').addEventListener('click',()=>{if(current!==0)return;$('gift').classList.add('open');popHearts();$('hint').textContent='A little magic, just for you…';startDreamer();setTimeout(()=>{show(1);burst()},650)});
 $('next1').onclick=()=>{show(2);burst()};$('next2').onclick=()=>{show(3);burst()};
 $('celebrate').onclick=()=>{show(4);burst(true);celebrated=true};
 
