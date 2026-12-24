@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="December 2026 engineering update from Abdulla Bashir: Odoo 19 migration, Flutter Quran and prayer features, ClinicFlow, Milk Digital Queue and Scrum delivery.">
+<meta property="og:title" content="December 2026 Engineering Update — Abdulla Bashir">
+<meta property="og:description" content="Recent work across ERP migration, mobile engineering, healthcare workflows and delivery automation.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://3bdalla3adil.github.io/blog/december-2026-engineering-update.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<title>December 2026 Engineering Update | Abdulla Bashir</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--text:#eef5ff;--muted:#9db0c8;--line:rgba(158,181,211,.16);--accent:#64d8ff;--max:940px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(100,216,255,.1),transparent 28%),var(--bg);color:var(--text);font:16px/1.8 Inter,system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+nav{border-bottom:1px solid var(--line);background:rgba(7,17,31,.88)}nav .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:18px;font-size:.88rem;color:var(--muted)}
+header.hero{padding:76px 0 42px}.eyebrow{font:600 .76rem "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,6vw,4.35rem);line-height:1.07;letter-spacing:-.065em;margin:18px 0}.lead{font-size:1.16rem;color:#c0d0e2;max-width:850px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:.84rem}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.025)}
+.hero-card,.status,.tile{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}.hero-card{margin-top:30px;padding:23px;border-color:rgba(100,216,255,.2);background:linear-gradient(135deg,rgba(19,44,69,.9),rgba(11,23,40,.9))}
+.hero-card strong{display:block;font-size:1.08rem;margin-bottom:6px}.hero-card p{margin:0;color:var(--muted)}
+main{padding:8px 0 76px}.content{max-width:790px;margin:auto}h2{font-size:1.72rem;letter-spacing:-.04em;margin:48px 0 13px;line-height:1.2}h3{font-size:1.12rem;margin:25px 0 8px}p{color:#c1cfe0;margin:0 0 16px}
+ul,ol{color:#c1cfe0;padding-left:24px}li{margin:8px 0}.callout{padding:18px 21px;border-left:3px solid var(--accent);border-radius:0 14px 14px 0;background:rgba(100,216,255,.06);margin:23px 0}.callout p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.tile{padding:17px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:.9rem;color:var(--muted)}
+.status{padding:19px;margin:22px 0}.status strong{color:#fff}.status p{margin:7px 0 0}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-flex;padding:10px 15px;border:1px solid rgba(100,216,255,.3);border-radius:999px;background:rgba(100,216,255,.08);font-weight:700}
+footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){header.hero{padding:52px 0 32px}.grid{grid-template-columns:1fr}.navlinks{gap:11px;font-size:.82rem}.hero-card{padding:19px}h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<nav><div class="wrap inner"><a class="brand" href="../index.html">Abdulla<span>.</span></a><div class="navlinks"><a href="../index.html">Portfolio</a><a href="../blog.html">All articles</a><a href="https://github.com/3bdalla3adil">GitHub</a></div></div></nav>
+<header class="hero wrap">
+<div class="eyebrow">Engineering journal · December 2026 · Project update</div>
+<h1>Building and maintaining real systems: my December 2026 engineering update</h1>
+<p class="lead">A snapshot of recent engineering work across Odoo ERP migration, Flutter mobile applications, healthcare workflows, Android tooling and collaborative Scrum delivery. This update separates implemented work from items that are still being investigated or awaiting full verification.</p>
+<div class="meta"><span>By Abdulla Bashir</span><span>December 24, 2026</span><span class="tag">Odoo 13–19</span><span class="tag">Flutter</span><span class="tag">Android</span><span class="tag">Agile delivery</span></div>
+<div class="hero-card"><strong>How to read this update</strong><p>Some items below describe completed implementation work; others are active migration or validation tasks. A committed change, a passing static check and a successful staging upgrade are different levels of evidence, so I identify verification limits instead of presenting every change as production-ready.</p></div>
+</header>
+<main><article class="content">
+<h2>Odoo 19: migrating business-critical addons without losing their workflows</h2>
+<p>The current ERP work involves moving a connected set of custom Odoo addons from an Odoo 13-era codebase to Odoo 19. The challenge is broader than Python API changes: views, access rules, assets, JavaScript registries, OWL components, report actions, dependencies and historical database records all need to remain compatible.</p>
+<div class="grid">
+<div class="tile"><b>Accounting reports</b><span>Dynamic report actions, account hierarchy, partner and general-ledger views, XLSX exports and frontend rendering.</span></div>
+<div class="tile"><b>Migration hygiene</b><span>Upgrade scripts, obsolete external IDs, stale views, orphaned references, manifests and dependency cleanup.</span></div>
+<div class="tile"><b>Inventory operations</b><span>Lot/serial selection should respect the source location and the actual available stock for the selected operation.</span></div>
+<div class="tile"><b>Operational addons</b><span>Reviewing expiry and auto-scrap behavior so stock valuation and upgrade losses are handled deliberately.</span></div>
+</div>
+<h3>Examples of completed code-level migration work</h3>
+<ul>
+<li><strong>history_employee:</strong> an upgrade migration was merged to clean orphan employee references across seven history tables while preserving historical rows and making the employee relation optional with <code>ondelete='set null'</code>.</li>
+<li><strong>sales_commission_generic:</strong> a pre-migration cleanup was merged to remove obsolete view records and external IDs and normalize the theme schema setting.</li>
+<li><strong>Frontend compatibility:</strong> focused fixes were merged for frontend asset/registry compatibility and related addon dependencies.</li>
+</ul>
+<p>These are code and migration changes, not a claim that every affected database has completed a full upgrade and regression test. Runtime verification remains necessary for the wider addon set.</p>
+<h3>Active investigation and validation</h3>
+<p>The remaining work includes resolving legacy <code>account_dynamic_reports</code> dependencies and OWL behavior, cleaning enterprise-module upgrade leftovers, reviewing invalid custom views and access groups, and checking Payroll Pivot behavior. I am also reviewing the inventory lot/serial wizard so it does not offer batches unrelated to the selected location, and examining product-expiry auto-scrap behavior and the accounting treatment of losses during version upgrades.</p>
+<div class="status"><strong>Verification note</strong><p>Some Odoo 19 changes have been merged at code level, but the overall migration is not represented as fully verified. Database upgrades, report calculations, access rights and regression workflows must be tested on staging before release.</p></div>
+<p>Related case studies: <a href="odoo-13-to-19-upgrade-journey.html">Odoo 13 to 19 upgrade journey</a> · <a href="account-parent-odoo-13-to-19.html">account_parent migration</a> · <a href="odoo-13-installment-ageing-and-ci-debugging.html">Odoo 13 installment ageing</a>.</p>
+
+<h2>AndroidPrayerTimesApp / Salawat: Quran reading and dependable reminders</h2>
+<p>The mobile project is evolving from an Android prayer-times application into a shared Flutter experience for Android and iOS. The product direction combines offline Quran reading, prayer times, Athan notifications, Qibla and Hijri information, while respecting platform-specific UI conventions.</p>
+<ul>
+<li><strong>Quran reader:</strong> refining the Mushaf-first reading screen, making visible controls actionable, changing ayah selection with a single tap, and slowing automatic scrolling with a configurable speed.</li>
+<li><strong>Prayer and lock-screen information:</strong> improving the next-prayer presentation and widget information, including Hijri date and remaining time.</li>
+<li><strong>Salawat reminders:</strong> adding configurable repeat intervals, offline audio and native scheduling behavior so reminders can be delivered by the operating system.</li>
+<li><strong>Cross-platform polish:</strong> maintaining Android Material conventions and an iOS-friendly Cupertino experience while sharing the core application logic.</li>
+</ul>
+<h3>Reducing the iOS CI bottleneck</h3>
+<p>The iOS workflow was spending excessive time installing FFmpeg through Homebrew and converting notification audio on the macOS runner. The workflow was changed so audio preparation runs on a parallel Ubuntu job and uploads WAV assets for the iOS job to consume. This removes the Homebrew installation and conversion work from the macOS critical path.</p>
+<div class="status"><strong>CI status at publication</strong><p>The workflow optimization is committed, but a new run for that exact revision had not yet confirmed the complete iOS build. The earlier run passed analysis/tests and the Android APK job; its iOS audio-preparation step was cancelled before Xcode compilation. The new workflow must still be exercised end to end.</p></div>
+<p>Read the existing <a href="salawat-flutter-android-ios-engineering.html">Salawat mobile engineering case study</a> or explore the <a href="https://github.com/3bdalla3adil/AndroidPrayerTimesApp">AndroidPrayerTimesApp repository</a>.</p>
+
+<h2>ClinicFlow: a focused clinic operations application</h2>
+<p>The MediBook workstream has been renamed ClinicFlow while retaining the existing Firebase project and established CI secret pattern. The current Flutter/Bloc direction focuses on clinic and doctor schedules, availability, patient booking and arrival-time workflows. Guest access and Google sign-in are part of the application experience, with an Odoo API integration planned as a later step rather than presented as already delivered.</p>
+<p>The portfolio also retains the earlier MediBook healthcare foundation and the lightweight ClinicFlow browser demo. The mobile application and web demo are related workstreams, not the same implementation.</p>
+
+<h2>Milk Digital Queue: a separate Android Java application</h2>
+<p>I started a small standalone Android application with the application ID <code>com.digital.queue</code>. Its purpose is to register customers who have paid for milk and record the customer name, amount and transaction time. It is deliberately separate from the prayer-times application: an older <code>DBConnect.java</code> file in the prayer app was investigated and found not to be a caller of the milk-customer database.</p>
+<p>This is a focused operational record-keeping tool and a separate Android Java portfolio item.</p>
+
+<h2>EarTech: CourseHub and practical Scrum delivery</h2>
+<p>Alongside individual implementation work, I have been contributing to a team-built Django e-learning platform through four Scrum sprints. The work covers the platform foundation, instructor workflows, course curriculum, student enrollment, classroom progress, catalogue search, reviews and quality checks. The experience includes backlog refinement, sprint planning, Git-based collaboration, Azure DevOps boards and review of pull requests.</p>
+<p>Read the <a href="coursehub-scrum-sprint-journey.html">CourseHub four-sprint case study</a> for the team delivery breakdown.</p>
+
+<h2>Property management and Odoo operations</h2>
+<p>My Odoo work also includes a property-management platform covering property and unit records, rental contracts, tenant maintenance requests, post-dated cheque management, multi-company operations and audit history. This is an example of applying ERP models and workflows to a real operational domain rather than building isolated forms.</p>
+
+<h2>What I am carrying into the next iteration</h2>
+<ul>
+<li>Finish staging-based Odoo 19 upgrade validation and close the remaining accounting, inventory and frontend regressions.</li>
+<li>Run the updated iOS workflow through artifact preparation, native resource registration, Xcode build and IPA packaging.</li>
+<li>Continue Quran-reader usability and reminder testing across Android and iOS devices.</li>
+<li>Continue ClinicFlow clinic scheduling and arrival workflows, keeping the planned Odoo integration clearly separated from current functionality.</li>
+<li>Keep the Milk Digital Queue application independent and validate its customer/payment records end to end.</li>
+</ul>
+<div class="links"><a class="button" href="../blog.html">← All articles</a><a class="button" href="https://github.com/3bdalla3adil">GitHub profile ↗</a><a class="button" href="https://3bdalla3adil.github.io/">Portfolio home ↗</a></div>
+</article></main>
+<footer><div class="wrap">© 2026 Abdulla Bashir · Software · ERP · Mobile · Automation</div></footer>
+</body></html>
